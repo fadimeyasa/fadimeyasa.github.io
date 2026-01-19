@@ -1,11 +1,306 @@
 <!DOCTYPE html>
 <html lang="tr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fadime Yasa - Eğitim Materyalleri</title>
-    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+
+        :root {
+            --bg-color: #f4ecd8;
+            /* Parchment-like off-white */
+            --text-main: #3e2723;
+            /* Dark earthy brown */
+            --text-light: #5d4037;
+            /* Medium brown */
+            --accent-color: #8d6e63;
+            /* Muted terracotta/brown */
+            --link-color: #795548;
+            --link-hover: #4e342e;
+            --border-color: #d7ccc8;
+            --card-bg: #fffbf0;
+            --shadow-color: rgba(62, 39, 35, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Lora', serif;
+            line-height: 1.6;
+            font-size: 18px;
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 20.5V18H0v-2h20v-2H0v-2h20v-2H0V8h20V6H0V4h20V2H0V0h22v20h2V0h2v20h2V0h2v20h2V0h2v20h2v2H0v-1.5z' fill='%23d7ccc8' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        /* Layout Container */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--border-color);
+            position: relative;
+        }
+
+        header::after {
+            content: "✦";
+            position: absolute;
+            bottom: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--bg-color);
+            padding: 0 10px;
+            color: var(--accent-color);
+            font-size: 24px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            font-style: italic;
+        }
+
+        /* Navigation */
+        nav {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        nav a {
+            display: inline-block;
+            margin: 0 15px;
+            text-decoration: none;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: var(--text-main);
+            border-bottom: 1px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            border-bottom-color: var(--accent-color);
+            color: var(--link-hover);
+        }
+
+        /* Sections */
+        section {
+            margin-bottom: 60px;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px var(--shadow-color);
+            border: 1px solid var(--border-color);
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 25px;
+            color: var(--text-main);
+            text-align: center;
+            position: relative;
+        }
+
+        h2::after {
+            content: "";
+            display: block;
+            width: 60px;
+            height: 2px;
+            background-color: var(--accent-color);
+            margin: 10px auto 0;
+        }
+
+        p {
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        /* --- Updated Card Design --- */
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            padding: 10px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Gradient Header */
+        .card-header {
+            height: 100px;
+            /* Reduced height */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .gradient-blue {
+            background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+        }
+
+        .gradient-green {
+            background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);
+        }
+
+        .gradient-orange {
+            background: linear-gradient(135deg, #fddb92 0%, #d1fdff 100%);
+        }
+
+        .gradient-purple {
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+        }
+
+        .gradient-red {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+        }
+
+        /* Icons */
+        .card-header svg {
+            width: 42px;
+            /* Reduced size */
+            height: 42px;
+            fill: white;
+            filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.2));
+            opacity: 0.95;
+        }
+
+        .card-body {
+            padding: 20px;
+            text-align: center;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .material-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            color: #2c3e50;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        /* Actions */
+        .card-actions {
+            padding: 0 20px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-view {
+            display: block;
+            padding: 10px;
+            background-color: #fff;
+            color: #555;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+            border: 1px solid #ddd;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .btn-view:hover {
+            background-color: #f9f9f9;
+            border-color: #ccc;
+            color: #333;
+        }
+
+        .btn-indir {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            background: linear-gradient(to right, #4facfe 0%, #00f2fe 100%);
+            /* More subtle blue/cyan */
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: opacity 0.2s, transform 0.2s;
+            border: none;
+        }
+
+        /* Specific override for green download button look if preferred */
+        .btn-indir {
+            background: #27ae60;
+            box-shadow: none;
+        }
+
+        .btn-indir:hover {
+            background-color: #219150;
+            transform: translateY(-1px);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-top: 40px;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .container {
+                padding: 20px;
+            }
+
+            section {
+                padding: 20px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
     <div class="container">
@@ -22,10 +317,13 @@
         <section id="hakkinda">
             <h2>Hakkında</h2>
             <p>
-                Merhaba, ben Fadime Yasa. Eğitim dünyasındaki yolculuğumda edindiğim birikimleri ve hazırladığım materyalleri paylaşmak için oluşturduğum web siteme hoş geldiniz.
+                Merhaba, ben Fadime Yasa. Eğitim dünyasındaki yolculuğumda edindiğim birikimleri ve hazırladığım
+                materyalleri paylaşmak için oluşturduğum web siteme hoş geldiniz.
             </p>
             <p>
-               Amacım, öğrencilerim ve meslektaşlarım için faydalı, erişilebilir ve nitelikli içerikler sunmaktır. Burada çeşitli ders materyallerini, etkileşimli içerikleri ve sınav hazırlık kaynaklarını bulabilirsiniz.
+                Amacım, öğrencilerim ve meslektaşlarım için faydalı, erişilebilir ve nitelikli içerikler sunmaktır.
+                Burada çeşitli ders materyallerini, etkileşimli içerikleri ve sınav hazırlık kaynaklarını
+                bulabilirsiniz.
             </p>
         </section>
 
@@ -34,32 +332,102 @@
             <p style="text-align: center; margin-bottom: 30px;">
                 Aşağıdaki kategorilerden ilgili ders içeriklerine ulaşabilirsiniz.
             </p>
-            
-            <div class="materials-grid">
-                <a href="materyal/19012026/coktansecmeli/index.html" class="material-card">
-                    <span class="material-icon">❖</span>
-                    <span class="material-title">Çoktan Seçmeli</span>
-                </a>
 
-                <a href="materyal/19012026/dogruyanlis/index.html" class="material-card">
-                    <span class="material-icon">⚖</span>
-                    <span class="material-title">Doğru / Yanlış</span>
-                </a>
+            <!-- Tematik Bölümler -->
+            <div id="bilmeceler-theme">
+                <h3
+                    style="border-bottom: 2px solid #3498db; padding-bottom: 10px; margin-bottom: 20px; color: #2c3e50;">
+                    Bilmeceler</h3>
 
-                <a href="materyal/19012026/eslestirme/index.html" class="material-card">
-                    <span class="material-icon">⟷</span>
-                    <span class="material-title">Eşleştirme</span>
-                </a>
+                <div class="materials-grid">
+                    <!-- Çoktan Seçmeli -->
+                    <div class="card">
+                        <div class="card-header gradient-blue">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9 14H5v-2h5v2zm0-4H5v-2h5v2zm0-4H5V7h5v2zm7 8h-5v-2h5v2zm0-4h-5v-2h5v2zm0-4h-5V7h5v2z" />
+                            </svg>
+                        </div>
+                        <div class="card-body">
+                            <div class="material-title">Çoktan Seçmeli</div>
+                        </div>
+                        <div class="card-actions">
+                            <a href="materyal/19012026/coktansecmeli/index.html" target="_blank" class="btn-view">👀
+                                İncele</a>
+                            <a href="zips/coktansecmeli.zip" class="btn-indir" download>⬇ SCORM İndir</a>
+                        </div>
+                    </div>
 
-                <a href="materyal/19012026/suruklebirak/index.html" class="material-card">
-                    <span class="material-icon">✋</span>
-                    <span class="material-title">Sürükle & Bırak</span>
-                </a>
+                    <!-- Doğru / Yanlış -->
+                    <div class="card">
+                        <div class="card-header gradient-green">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                            </svg>
+                        </div>
+                        <div class="card-body">
+                            <div class="material-title">Doğru / Yanlış</div>
+                        </div>
+                        <div class="card-actions">
+                            <a href="materyal/19012026/dogruyanlis/index.html" target="_blank" class="btn-view">👀
+                                İncele</a>
+                            <a href="zips/dogruyanlis.zip" class="btn-indir" download>⬇ SCORM İndir</a>
+                        </div>
+                    </div>
 
-                <a href="materyal/19012026/videolusoru/index.html" class="material-card">
-                    <span class="material-icon">▶</span>
-                    <span class="material-title">Videolu Sorular</span>
-                </a>
+                    <!-- Eşleştirme -->
+                    <div class="card">
+                        <div class="card-header gradient-orange">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M6.99 11L3 15l3.99 4v-3H14v-2H6.99v-3zM21 9l-3.99-4v3H10v2h7.01v3L21 9z" />
+                            </svg>
+                        </div>
+                        <div class="card-body">
+                            <div class="material-title">Eşleştirme</div>
+                        </div>
+                        <div class="card-actions">
+                            <a href="materyal/19012026/eslestirme/index.html" target="_blank" class="btn-view">👀
+                                İncele</a>
+                            <a href="zips/eslestirme.zip" class="btn-indir" download>⬇ SCORM İndir</a>
+                        </div>
+                    </div>
+
+                    <!-- Sürükle & Bırak -->
+                    <div class="card">
+                        <div class="card-header gradient-purple">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M20 9H4v2h16V9zM4 15h16v-2H4v2z" />
+                            </svg>
+                        </div>
+                        <div class="card-body">
+                            <div class="material-title">Sürükle & Bırak</div>
+                        </div>
+                        <div class="card-actions">
+                            <a href="materyal/19012026/suruklebirak/index.html" target="_blank" class="btn-view">👀
+                                İncele</a>
+                            <a href="zips/suruklebirak.zip" class="btn-indir" download>⬇ SCORM İndir</a>
+                        </div>
+                    </div>
+
+                    <!-- Videolu Sorular -->
+                    <div class="card">
+                        <div class="card-header gradient-red">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z" />
+                            </svg>
+                        </div>
+                        <div class="card-body">
+                            <div class="material-title">Videolu Sorular</div>
+                        </div>
+                        <div class="card-actions">
+                            <a href="materyal/19012026/videolusoru/index.html" target="_blank" class="btn-view">👀
+                                İncele</a>
+                            <a href="zips/videolusoru.zip" class="btn-indir" download>⬇ SCORM İndir</a>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -69,4 +437,5 @@
     </div>
 
 </body>
+
 </html>
