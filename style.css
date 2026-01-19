@@ -1,0 +1,181 @@
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+
+:root {
+  --bg-color: #f4ecd8; /* Parchment-like off-white */
+  --text-main: #3e2723; /* Dark earthy brown */
+  --text-light: #5d4037; /* Medium brown */
+  --accent-color: #8d6e63; /* Muted terracotta/brown */
+  --link-color: #795548;
+  --link-hover: #4e342e;
+  --border-color: #d7ccc8;
+  --card-bg: #fffbf0;
+  --shadow-color: rgba(62, 39, 35, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: 'Lora', serif;
+  line-height: 1.6;
+  font-size: 18px;
+  background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 20.5V18H0v-2h20v-2H0v-2h20v-2H0V8h20V6H0V4h20V2H0V0h22v20h2V0h2v20h2V0h2v20h2V0h2v20h2v2H0v-1.5z' fill='%23d7ccc8' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+}
+
+/* Layout Container */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+/* Header */
+header {
+  text-align: center;
+  margin-bottom: 60px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid var(--border-color);
+  position: relative;
+}
+
+header::after {
+  content: "✦";
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--bg-color);
+  padding: 0 10px;
+  color: var(--accent-color);
+  font-size: 24px;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 10px;
+  letter-spacing: -0.5px;
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  color: var(--text-light);
+  font-style: italic;
+}
+
+/* Navigation */
+nav {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+nav a {
+  display: inline-block;
+  margin: 0 15px;
+  text-decoration: none;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  color: var(--text-main);
+  border-bottom: 1px solid transparent;
+  transition: all 0.3s ease;
+}
+
+nav a:hover {
+  border-bottom-color: var(--accent-color);
+  color: var(--link-hover);
+}
+
+/* Sections */
+section {
+  margin-bottom: 60px;
+  background: var(--card-bg);
+  padding: 40px;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px var(--shadow-color);
+  border: 1px solid var(--border-color);
+}
+
+h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: var(--text-main);
+  text-align: center;
+  position: relative;
+}
+
+h2::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 2px;
+  background-color: var(--accent-color);
+  margin: 10px auto 0;
+}
+
+p {
+  margin-bottom: 20px;
+  text-align: justify;
+}
+
+/* Materials Grid */
+.materials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.material-card {
+  display: block;
+  text-decoration: none;
+  background-color: var(--bg-color);
+  border: 1px solid var(--border-color);
+  padding: 20px;
+  border-radius: 4px;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.material-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 12px var(--shadow-color);
+  border-color: var(--accent-color);
+}
+
+.material-icon {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  display: block;
+  color: var(--accent-color);
+}
+
+.material-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  color: var(--text-main);
+  font-weight: bold;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding-top: 40px;
+  border-top: 1px solid var(--border-color);
+  font-size: 0.9rem;
+  color: var(--text-light);
+}
+
+@media (max-width: 600px) {
+  h1 { font-size: 2.2rem; }
+  .container { padding: 20px; }
+  section { padding: 20px; }
+}
