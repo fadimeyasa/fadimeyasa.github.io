@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geleneksel Ahşap Oyuncak Sanatı</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f5f0;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        nav {
+            background-color: #5D4037;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: #FFF8DC;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+        }
+
+        nav a:hover {
+            color: #FFD700;
+            background-color: rgba(255,255,255,0.1);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Sections */
+        section {
+            margin-bottom: 3rem;
+            background: white;
+            padding: 2.5rem;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #8B4513;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #D2691E;
+        }
+
+        h3 {
+            color: #A0522D;
+            font-size: 1.4rem;
+            margin: 1.5rem 0 1rem 0;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        ul {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Cards for Toys */
+        .toys-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .toy-card {
+            background: linear-gradient(to bottom, #FFF8DC, #FFF);
+            border: 2px solid #DEB887;
+            border-radius: 10px;
+            padding: 1.5rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .toy-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(139,69,19,0.3);
+        }
+
+        .toy-card h4 {
+            color: #8B4513;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            cursor: pointer;
+            aspect-ratio: 4/3;
+            background-color: #8B4513;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            border-radius: 5px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            color: white;
+            font-size: 3rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .lightbox-close:hover {
+            color: #D2691E;
+        }
+
+        .lightbox-prev, .lightbox-next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            font-size: 3rem;
+            cursor: pointer;
+            padding: 1rem;
+            transition: color 0.3s;
+        }
+
+        .lightbox-prev:hover, .lightbox-next:hover {
+            color: #D2691E;
+        }
+
+        .lightbox-prev { left: 20px; }
+        .lightbox-next { right: 20px; }
+
+        /* Footer */
+        footer {
+            background-color: #5D4037;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            section {
+                padding: 1.5rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Highlight boxes */
+        .highlight-box {
+            background-color: #FFF8DC;
+            border-left: 5px solid #D2691E;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .quote {
+            font-style: italic;
+            color: #8B4513;
+            border-left: 4px solid #D2691E;
+            padding-left: 1rem;
+            margin: 1.5rem 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🪵 Geleneksel Ahşap Oyuncak Sanatı</h1>
+        <p>Anadolu'nun Kültürel Mirası ve Çocuk Gelişiminin Buluşma Noktası</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#tarihce">Tarihçe</a></li>
+            <li><a href="#felsefe">Felsefe</a></li>
+            <li><a href="#oyuncaklar">Oyuncaklar</a></li>
+            <li><a href="#gelisim">Çocuk Gelişimi</a></li>
+            <li><a href="#gunumuz">Günümüz</a></li>
+            <li><a href="#galeri">Galeri</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <!-- Tarihçe Bölümü -->
+        <section id="tarihce">
+            <h2>1. Tarihsel Arkaplan ve Eyüp Oyuncakçılığı</h2>
+            <p>Türkiye'de geleneksel oyuncakçılığın kalbi, 15. yüzyıla kadar dayanan kökleriyle İstanbul'daki Eyüp Sultan bölgesidir.</p>
+            
+            <div class="highlight-box">
+                <h3>Evliya Çelebi Kayıtları</h3>
+                <p>1635 yılındaki kayıtlara göre Eyüp'te 100 oyuncakçı dükkanı ve 105 oyuncakçı ustası bulunmaktaydı.</p>
+            </div>
+
+            <h3>Gelişim Nedeni</h3>
+            <p>Sünnet çocuklarının Eyüp Sultan'a getirilmesi, bölgede bir oyuncak sektörünün doğmasına zemin hazırlamıştır.</p>
+
+            <h3>Geleneksel Malzeme Kullanımı</h3>
+            <p>Eyüp oyuncaklarının en belirgin özelliği, tersane atıkları ve mobilyacıların kullanmadığı atık malzemelerin değerlendirilmesidir.</p>
+        </section>
+
+        <!-- Felsefe Bölümü -->
+        <section id="felsefe">
+            <h2>2. Sanatın Felsefesi ve Malzeme Seçimi</h2>
+            <p>Ahşap oyuncak yapımı sadece bir üretim süreci değil, aynı zamanda doğaya saygı ve "el emeğinin lezzetini" koruma çabasıdır.</p>
+
+            <h3>Doğa Dostu Yaklaşım</h3>
+            <p>Oyuncak yapmak için canlı bir ağacı kesmek yerine, ekonomik değerini kaybetmiş atık ahşaplar veya budanmış dallar tercih edilir.</p>
+
+            <h3>Ağaç Türleri</h3>
+            <p>Oyuncak yapımında genellikle Ihlamur, Çam, Gürgen, Kayın ve çeşitli meyve ağaçları kullanılır.</p>
+
+            <h3>Sağlık ve Doğallık</h3>
+            <p>Geleneksel üretimde çocuk sağlığı için toksik madde içermeyen su bazlı boyalar kullanılır veya hiç boya kullanılmadan yakma tekniğiyle şekillendirme yapılır.</p>
+
+            <div class="quote">
+                "Ahşap oyuncak, içinde sevgi, emek ve annenin yemek tadı gibi bir samimiyet barındıran bir dünyadır."
+            </div>
+        </section>
+
+        <!-- Oyuncak Türleri -->
+        <section id="oyuncaklar">
+            <h2>3. Öne Çıkan Geleneksel Oyuncak Türleri</h2>
+            <p>Anadolu'da kuşaklar boyu aktarılan ve çocukların hayal dünyasını şekillendiren başlıca oyuncaklar:</p>
+
+            <div class="toys-grid">
+                <div class="toy-card">
+                    <h4>🏰 Şehzade Oyuncağı (Zilli Araba)</h4>
+                    <p>Saray bahçelerinde şehzadelerin oynadığı, hareket ettikçe zilleri çalan tekerlekli bir oyuncaktır.</p>
+                </div>
+
+                <div class="toy-card">
+                    <h4>🎯 Topaç</h4>
+                    <p>Çam veya ceviz gibi sert ağaçlardan yapılan, iple döndürülen kadim bir oyuncaktır. "Kız atışı" ve "erkek atışı" gibi farklı teknikleri bulunur.</p>
+                </div>
+
+                <div class="toy-card">
+                    <h4>🤸 Cambaz</h4>
+                    <p>Keloğlan gibi figürlerin akrobatik hareketler sergilediği mekanik bir oyuncaktır.</p>
+                </div>
+
+                <div class="toy-card">
+                    <h4>🛒 Tak Tak Araba (Tokmaklı Kağnı)</h4>
+                    <p>Hareket ettikçe tekerlekten aldığı güçle tokmakların ses çıkardığı bir mekanizmaya sahiptir.</p>
+                </div>
+
+                <div class="toy-card">
+                    <h4>🐴 Sopadan At</h4>
+                    <p>Bir sopa ve ahşap at başından oluşan, çocukların hayal gücüyle dünyayı gezmesini sağlayan "asil" bir oyuncaktır.</p>
+                </div>
+
+                <div class="toy-card">
+                    <h4>🐕 Kıkırdak Köpek ve Kediler</h4>
+                    <p>Eklemli ve hareketli yapılarıyla çocukların hayvanlarla bağ kurmasını sağlayan modellerdir.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Çocuk Gelişimi -->
+        <section id="gelisim">
+            <h2>4. Çocuk Gelişimi ve Eğitici Rolü</h2>
+            <p>Ahşap oyuncaklar, günümüzün dijital dünyasında çocuklara somut ve yaratıcı bir alternatif sunar:</p>
+
+            <h3>Hayal Gücü ve Keşif</h3>
+            <p>Oyuncaklar "dünyanın küçültülmüş halidir" ve çocukların gelecekteki rollerine hazırlanmalarına (taklit ve keşif yoluyla) yardımcı olur.</p>
+
+            <h3>Birlikte Üretim</h3>
+            <p>Çocuğun oyuncağını kendi yapması veya yapım sürecine dahil olması, oyuncağa olan aidiyetini ve emeğe olan saygısını artırır.</p>
+
+            <h3>Motor Beceriler</h3>
+            <p>Ahşap oyuncaklarla oynamak ve basit montaj işleri yapmak el becerisini geliştirir, pratik çözüm yeteneğini artırır.</p>
+
+            <h3>Dijitalden Uzaklaşma</h3>
+            <p>Çocukların ekran bağımlılığından uzaklaşıp dokunarak ve diyalog kurarak vakit geçirmesini sağlar.</p>
+        </section>
+
+        <!-- Günümüzdeki Durum -->
+        <section id="gunumuz">
+            <h2>5. Günümüzdeki Durum ve Zorluklar</h2>
+            <p>Bu kadim sanat, günümüzde bazı zorluklarla karşı karşıyadır:</p>
+
+            <h3>Ekonomik Dönüşüm</h3>
+            <p>Ahşap oyuncak ustalığı, seri üretim plastik oyuncaklarla rekabet etmekte zorlandığı için ekonomik bir değere dönüşmekte sıkıntı yaşamaktadır.</p>
+
+            <h3>Çırak Yetiştirme Sorunu</h3>
+            <p>Eğitimin uzaması ve velilerin kesici aletlerden korkması gibi nedenlerle yeni ustalar yetişmesinde güçlük çekilmektedir.</p>
+
+            <h3>Yaşayan Hazineler</h3>
+            <p>Sanatın sürdürülebilirliği için Kültür Bakanlığı ve UNESCO gibi kurumlar tarafından "Yaşayan İnsan Hazinesi" unvanları verilerek ustalar desteklenmektedir.</p>
+
+            <div class="highlight-box">
+                <p><strong>Önemli Not:</strong> Ahşap oyuncak, ustalara göre sadece bir eşya değil; içinde sevgi, emek ve "annenin yemek tadı" gibi bir samimiyet barındıran bir "dünya"dır.</p>
+            </div>
+        </section>
+
+        <!-- Galeri Bölümü -->
+        <section id="galeri">
+            <h2>📸 Ahşap Oyuncak Galerisi</h2>
+            <p>Geleneksel ahşap oyuncaklarımızdan seçkiler:</p>
+            
+            <div class="gallery">
+                <div class="gallery-item" onclick="openLightbox(0)">
+                    <img src="o1.jpg" alt="Ahşap Oyuncak 1">
+                </div>
+                <div class="gallery-item" onclick="openLightbox(1)">
+                    <img src="o2.jpg" alt="Ahşap Oyuncak 2">
+                </div>
+                <div class="gallery-item" onclick="openLightbox(2)">
+                    <img src="o3.jpg" alt="Ahşap Oyuncak 3">
+                </div>
+                <div class="gallery-item" onclick="openLightbox(3)">
+                    <img src="o4.jpg" alt="Ahşap Oyuncak 4">
+                </div>
+                <div class="gallery-item" onclick="openLightbox(4)">
+                    <img src="o5.jpg" alt="Ahşap Oyuncak 5">
+                </div>
+                <div class="gallery-item" onclick="openLightbox(5)">
+                    <img src="o6.jpg" alt="Ahşap Oyuncak 6">
+                </div>
+                <div class="gallery-item" onclick="openLightbox(6)">
+                    <img src="o7.jpg" alt="Ahşap Oyuncak 7">
+                </div>
+                <div class="gallery-item" onclick="openLightbox(7)">
+                    <img src="o8.jpg" alt="Ahşap Oyuncak 8">
+                </div>
+                <div class="gallery-item" onclick="openLightbox(8)">
+                    <img src="o9.jpg" alt="Ahşap Oyuncak 9">
+                </div>
+                <div class="gallery-item" onclick="openLightbox(9)">
+                    <img src="o10.jpg" alt="Ahşap Oyuncak 10">
+                </div>
+                <div class="gallery-item" onclick="openLightbox(10)">
+                    <img src="o11.jpg" alt="Ahşap Oyuncak 11">
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+        <span class="lightbox-prev" onclick="changeImage(-1)">&#10094;</span>
+        <img id="lightbox-img" src="" alt="Büyütülmüş Resim">
+        <span class="lightbox-next" onclick="changeImage(1)">&#10095;</span>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Geleneksel Ahşap Oyuncak Sanatı | Anadolu Kültür Mirası</p>
+        <p>El emeği, göz nuru...</p>
+    </footer>
+
+    <script>
+        let currentImageIndex = 0;
+        const images = [
+            'o1.jpg', 'o2.jpg', 'o3.jpg', 'o4.jpg', 'o5.jpg',
+            'o6.jpg', 'o7.jpg', 'o8.jpg', 'o9.jpg', 'o10.jpg', 'o11.jpg'
+        ];
+
+        function openLightbox(index) {
+            currentImageIndex = index;
+            document.getElementById('lightbox-img').src = images[index];
+            document.getElementById('lightbox').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function changeImage(direction) {
+            currentImageIndex += direction;
+            
+            if (currentImageIndex >= images.length) {
+                currentImageIndex = 0;
+            } else if (currentImageIndex < 0) {
+                currentImageIndex = images.length - 1;
+            }
+            
+            document.getElementById('lightbox-img').src = images[currentImageIndex];
+        }
+
+        // Klavye kontrolleri
+        document.addEventListener('keydown', function(e) {
+            if (document.getElementById('lightbox').classList.contains('active')) {
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft') changeImage(-1);
+                if (e.key === 'ArrowRight') changeImage(1);
+            }
+        });
+
+        // Lightbox dışına tıklayınca kapatma
+        document.getElementById('lightbox').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeLightbox();
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
