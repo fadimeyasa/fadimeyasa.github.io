@@ -1,0 +1,5026 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Türkçe ve Türk Kültürü Dersi Görsel Arşivi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #FFF9F0;
+            --card-bg: #FFFFFF;
+            --primary: #E07A5F;
+            --primary-hover: #D06347;
+            --secondary: #3D405B;
+            --accent: #81B29A;
+            --text-main: #3D405B;
+            --text-light: #6B6E8A;
+            --shadow: 0 8px 20px rgba(61, 64, 91, 0.08);
+            --shadow-hover: 0 12px 28px rgba(224, 122, 95, 0.2);
+            --radius: 20px;
+            --img-bg: #F5EFE6; /* Görsel arka planı (boş alanlar için) */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* HEADER & CONTROLS */
+        .header {
+            text-align: center;
+            padding: 40px 20px 20px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .header h1 span {
+            color: var(--primary);
+        }
+
+        .header p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .controls {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1;
+            min-width: 280px;
+            max-width: 500px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 16px 20px 16px 50px;
+            border: 2px solid transparent;
+            background: var(--card-bg);
+            border-radius: 50px;
+            font-size: 1rem;
+            font-family: 'Nunito', sans-serif;
+            color: var(--text-main);
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .search-box::before {
+            content: "🔍";
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.2rem;
+        }
+
+        .btn-group {
+            display: flex;
+            background: var(--card-bg);
+            border-radius: 50px;
+            padding: 5px;
+            box-shadow: var(--shadow);
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            background: transparent;
+            color: var(--text-light);
+            font-family: 'Nunito', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 10px rgba(224, 122, 95, 0.3);
+        }
+
+        .btn:hover:not(.active) {
+            color: var(--primary);
+        }
+
+        /* GALLERY GRID */
+        .gallery {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: fadeIn 0.5s ease forwards;
+            opacity: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* GÖRSEL ALANI - Artık contain kullanıyor */
+        .card-img-wrapper {
+            width: 100%;
+            height: 320px; /* Dikey görseller için biraz yükseltildi */
+            overflow: hidden;
+            background: var(--img-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+        }
+
+        .card-img-wrapper img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            transition: transform 0.5s ease;
+            border-radius: 10px;
+        }
+
+        .card:hover .card-img-wrapper img {
+            transform: scale(1.03); /* Daha hafif zoom */
+        }
+
+        .card-content {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .card-title {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--secondary);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .card-title span {
+            background: var(--accent);
+            color: white;
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 20px;
+        }
+
+        .card-desc {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            flex: 1;
+        }
+
+        .card-tags {
+            margin-top: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tag {
+            background: #FFF0E6;
+            color: var(--primary);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        /* İNDİRME BUTONU */
+        .download-btn {
+            margin-top: 15px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 16px;
+            background: var(--secondary);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 700;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            align-self: flex-start;
+        }
+
+        .download-btn:hover {
+            background: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(224, 122, 95, 0.3);
+        }
+
+        .download-btn svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* MODAL */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(61, 64, 91, 0.6);
+            backdrop-filter: blur(5px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-img-wrapper {
+            width: 100%;
+            max-height: 500px;
+            background: var(--img-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            border-radius: var(--radius) var(--radius) 0 0;
+        }
+
+        .modal-img {
+            max-width: 100%;
+            max-height: 460px;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .modal-body h2 {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+
+        .modal-body p {
+            color: var(--text-main);
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .modal-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .modal-tag {
+            background: var(--primary);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .modal-download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 24px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .modal-download-btn:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(224, 122, 95, 0.4);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+            z-index: 10;
+        }
+
+        .close-btn:hover {
+            transform: rotate(90deg);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            grid-column: 1 / -1;
+        }
+
+        .no-results h3 {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .no-results p {
+            color: var(--text-light);
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .header h1 { font-size: 1.8rem; }
+            .gallery { grid-template-columns: 1fr 1fr; gap: 15px; padding: 15px; }
+            .card-img-wrapper { height: 220px; padding: 8px; }
+            .card-content { padding: 15px; }
+            .card-desc { -webkit-line-clamp: 2; font-size: 0.8rem; }
+            .btn { padding: 10px 16px; font-size: 0.85rem; }
+            .download-btn { font-size: 0.75rem; padding: 8px 12px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <h1>Türkçe ve Türk Kültürü Dersi <span>Görsel Arşivi</span></h1>
+        <p>Gelenekten geleceğe, Türk kültürünün zenginliklerini keşfedin. Arama yapabilir, sıralı veya rastgele gezebilirsiniz.</p>
+    </header>
+
+    <div class="controls">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Konu, özet veya etiket ile ara...">
+        </div>
+        <div class="btn-group">
+            <button class="btn active" id="btnSequential" onclick="setOrder('sequential')">📜 Sıralı</button>
+            <button class="btn" id="btnRandom" onclick="setOrder('random')">🔀 Rastgele</button>
+        </div>
+    </div>
+
+    <main class="gallery" id="gallery">
+        <!-- Kartlar JS ile buraya gelecek -->
+    </main>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">✕</button>
+            <div class="modal-img-wrapper">
+                <img src="" alt="" class="modal-img" id="modalImg">
+            </div>
+            <div class="modal-body">
+                <h2 id="modalTitle"></h2>
+                <p id="modalDesc"></p>
+                <div class="modal-tags" id="modalTags"></div>
+                <a href="#" id="modalDownload" class="modal-download-btn" download>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    Görseli İndir
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+              // ==========================================
+        // JSON VERİNİZİ BURAYA YAPIŞTIRIN
+        // ==========================================
+        const jsonData = [
+    {
+        "resim_adi": "001.jpg",
+        "icerik_ozeti": "Resim, geleneksel Türk evlerinde ailelerin bir araya gelerek yemek yediği sıcak ve samimi bir sahneyi tasvir etmektedir. Sahne, ahşap çanaklar kullanılarak yapılan yemeklerin ve bu yemeklerin etrafında kurulan sosyal bağları vurgulamaktadır.",
+        "etiketler": [
+            "Türk kültürü",
+            "geleneksel yaşam",
+            "aile yemekleri",
+            "sofra kültürü",
+            "ahşap çanaklar",
+            "misafirperverlik",
+            "geleneksel mutfak",
+            "sosyal etkileşim",
+            "tarihsel yaşam",
+            "kültürel miras"
+        ]
+    },
+    {
+        "resim_adi": "002.jpg",
+        "icerik_ozeti": "Resim, Osmanlı İmparatorluğu dönemindeki İstanbul'un kültürel, sosyal ve günlük yaşamını, özellikle de halıcılık, ticaret, mimari, kıyafetler, gelenekler ve halkın yaşam biçimlerini tasvir eden zengin bir görseldir. Resimde çeşitli meslekler, kıyafetler, evler, pazarlar, su yolları ve kültürel etkinlikler görülmektedir.",
+        "etiketler": [
+            "Osmanlı Kültürü",
+            "İstanbul Yaşamı",
+            "Halıcılık Sanatı",
+            "Osmanlı Dönemi Ticareti",
+            "Geleneksel Kıyafetler",
+            "Mimari Detaylar",
+            "Pazar Hayatı",
+            "Halk Kültürü",
+            "El Sanatları",
+            "Osmanlı Estetiği",
+            "Sosyal Yaşam"
+        ]
+    },
+    {
+        "resim_adi": "003.jpg",
+        "icerik_ozeti": "Resim, Türk kültürüne ait çeşitli gelenekleri, yaşam biçimlerini, değerleri ve toplumsal ilişkileri görsel olarak sunan bir ders materyalidir. İçerik; mahalle kültürü, aile ilişkileri, misafirperverlik, paylaşma, gelenekler ve toplumsal sorumluluk gibi temaları kapsamaktadır.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Mahalle Kültürü",
+            "Aile İlişkileri",
+            "Misafirperverlik",
+            "Paylaşım",
+            "Gelenekler",
+            "Toplumsal Yaşam",
+            "Kültürel Değerler",
+            "İçmeceler",
+            "Geleneksel Yaşam Biçimleri",
+            "Topluluk",
+            "Sessizliği Koruma",
+            "Mahallelerin Korunması",
+            "Dürüstlük",
+            "İyilik",
+            "Kişilerarası İlişkiler"
+        ]
+    },
+    {
+        "resim_adi": "004.jpg",
+        "icerik_ozeti": "Bu görsel, Türk sosyal yaşamı, gelenekleri, kıyafetleri, yemekleri, ev dekorasyonları, el sanatları ve kültürel unsurları gibi çeşitli konuları ele alan bir ders materyali veya bilgilendirme metnidir.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Sosyal Yaşam",
+            "Gelenekler",
+            "Kıyafetler",
+            "Yemekler",
+            "Ev Dekorasyonu",
+            "El Sanatları",
+            "Kültürel Unsurlar",
+            "Tarih ve Miras",
+            "Giyim",
+            "Mutfak",
+            "Ev İçi Yaşam",
+            "Hobi",
+            "Sanat",
+            "Müzik",
+            "İnançlar",
+            "Gelenekler",
+            "Dekorasyon",
+            "El Sanatları",
+            "Kültürel Miras"
+        ]
+    },
+    {
+        "resim_adi": "005.jpg",
+        "icerik_ozeti": "Resim, Aşık Veysel Şatıroğlu'nun portresi ve onun kültürel mirasını, yaşamını ve eserlerini özetleyen metinlerle birlikte sunulmuştur.",
+        "etiketler": [
+            "Aşık Veysel Şatıroğlu",
+            "Türk Halk Müziği",
+            "Türk Kültürü",
+            "Edebiyat",
+            "Müzik",
+            "Kültürel Miras",
+            "Yaşam ve Eserler",
+            "Türk Halk Edebiyatı",
+            "Sanat Tarihi"
+        ]
+    },
+    {
+        "resim_adi": "006.jpg",
+        "icerik_ozeti": "Geleneksel Türk el sanatları, tekstil desenleri, kumaş türleri ve motifleri üzerine bir görseldir.",
+        "etiketler": [
+            "Türk Kültürü",
+            "El Sanatları",
+            "Tekstil",
+            "Kumaşlar",
+            "Desenler",
+            "Geleneksel Motifler",
+            "Nakış",
+            "Dokumacılık",
+            "Kumaş Türleri",
+            "Eşarp ve Yorgan Desenleri",
+            "El İşi Tekstiller",
+            "Kültürel Miras"
+        ]
+    },
+    {
+        "resim_adi": "007.jpg",
+        "icerik_ozeti": "Resim, köpeklerle etkileşim içeren bir sahneyi göstermektedir. İnsanlar ve köpekler arasındaki ilişkiyi, özellikle de hayvanların korunması ve liderlik konularını vurgulamaktadır.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Hayvan Hakları",
+            "Köpekler",
+            "İnsan-Hayvan İlişkisi",
+            "Koruma",
+            "Liderlik",
+            "Sorumluluk",
+            "Toplumsal Sorumluluk",
+            "Etik",
+            "Anadolu Kültürü"
+        ]
+    },
+    {
+        "resim_adi": "008.jpg",
+        "icerik_ozeti": "Bu görsel, Türk dili, edebiyatı ve kültürü dersi bağlamında geniş bir yelpazede Türk kültürüne ait çeşitli temaları, tarihi figürleri, sanat eserlerini, gelenekleri ve yaşam biçimlerini içeren zengin bir bilgi panosu veya ders materyali niteliğindedir.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Tarih",
+            "Edebiyat",
+            "Sanat",
+            "Gelenekler",
+            "Kültür",
+            "İslam Sanatı",
+            "Halk Kültürü",
+            "Tarihi Figürler",
+            "Mimari",
+            "El Sanatları",
+            "Giyim Kuşam",
+            "Mutfak Kültürü",
+            "Erzurum Kültürü",
+            "Dadaş",
+            "Erzurum",
+            "Kültürler",
+            "İnanışlar",
+            "Sosyal Yaşam",
+            "Tarihsel Figürler",
+            "Mimari Eserler",
+            "El Sanatları ve Motifler"
+        ]
+    },
+    {
+        "resim_adi": "009.jpg",
+        "icerik_ozeti": "Görsel, Türk kültüründe yaygın olan nazar inancını ve buna karşı koruyucu olarak kullanılan nesneleri (özellikle nazar boncuğunu) konu almaktadır. Aynı zamanda nazarın etkilerini ve bu durumlara karşı yapılan korunma yöntemlerini (nazar değmesi, gözle nazarı, nazar boncuğu vb.) içeren kültürel ve sembolik öğeler barındırmaktadır.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Nazar İnancı",
+            "Nazar Boncuğu",
+            "Korunma Tıcmaları",
+            "Gözle Nazar",
+            "Nazar Değmesi",
+            "Tarihsel ve Kültürel Öğeler",
+            "Sembolizm",
+            "İnançlar",
+            "Geleneksel Motifler",
+            "Huzur ve Korunma Ritüelleri"
+        ]
+    },
+    {
+        "resim_adi": "010.jpg",
+        "icerik_ozeti": "Resim, geleneksel motifler ve metinlerle zenginleştirilmiş bir görseldir. İçerisinde Anadolu kültürüne ait sözler, atasözleri veya şiir dizeleri bulunmaktadır.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Anadolu Kültürü",
+            "Geleneksel Motifler",
+            "Edebiyat",
+            "Sözler ve Deyimler",
+            "Kültürel Miras",
+            "Geleneksel Sanat",
+            "Mitoloji/Sembolizm"
+        ]
+    },
+    {
+        "resim_adi": "011.jpg",
+        "icerik_ozeti": "Bu görsel, Türk kültürünü, geleneklerini, değerlerini ve yaşam biçimlerini mizahi ve renkli bir illüstrasyonla anlatan bir materyaldir. Görselde, geleneksel kıyafetler giymiş bilge bir hocanın (muhtemelen bir bilge veya öğretmen) merkezde yer aldığı görülmektedir. Etrafında çeşitli kültürel öğeler, kavramlar ve değerler bulunmaktadır.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Gelenekler",
+            "Hoca Kültürü",
+            "Adalet",
+            "Bilgelik",
+            "İnanç",
+            "Müzik",
+            "Eğlence",
+            "Bülgenlik",
+            "Asırlık",
+            "Halkın Sesi",
+            "Birlik",
+            "Umut ve İnanç",
+            "Fikri Anlatma Geleneği",
+            "Tasarruf",
+            "Eğlenceli Kültür",
+            "Geleneksel Kıyafetler",
+            "İslam Kültürü",
+            "Toplumsal Değerler"
+        ]
+    },
+    {
+        "resim_adi": "012.jpg",
+        "icerik_ozeti": "Resim, Türk kültüründe örgü sanatının ve yaşam felsefesinin deyimler ve sözler aracılığıyla nasıl ifade edildiğini gösteren bir görseldir. Farklı örgü teknikleri ve desenleri ile insan ilişkileri, değerler ve yaşam biçimleri arasındaki bağlantıyı sembolize etmektedir.",
+        "etiketler": [
+            "Türk kültürü",
+            "örgü sanatı",
+            "folklor",
+            "deyimler ve sözler",
+            "el sanatları",
+            "toplumsal ilişkiler",
+            "geleneksel sanatlar",
+            "motifler",
+            "düğümleme",
+            "maneviyat",
+            "zanaat"
+        ]
+    },
+    {
+        "resim_adi": "013.jpg",
+        "icerik_ozeti": "Bu görsel, Ebru sanatının manevi yönlerini ve su üzerindeki desenlerin ifade ettiği anlamları açıklamaktadır. Farklı desenlerin (dalga, kıvrım, dairesel şekiller vb.) suyun hareketini ve sanatçının duygularını nasıl yansıttığını anlatmaktadır.",
+        "etiketler": [
+            "Ebru Sanatı",
+            "Türk Sanatları",
+            "Su Sanatı",
+            "Manevi Yönler",
+            "Desen Anlamları",
+            "Sulu Boyama",
+            "Türk Kültürü",
+            "Sanat Tarihi",
+            "Sembolizm",
+            "Ebru Desenleri",
+            "Rengarenk Desenler",
+            "İlahi ve Doğal Dünyalar",
+            "Estetik"
+        ]
+    },
+    {
+        "resim_adi": "014.jpg",
+        "icerik_ozeti": "Resim, Türk tarihine, coğrafyasına, mitolojisine ve kültürel unsurlarına ait çeşitli figürleri, tarihi olayları, mitolojik varlıkları, geleneksel yaşam biçimlerini ve doğal çevre unsurlarını temsil eden bir görsel derlemedir. İçerik, Türk kültürünün geniş ve zengin tarihsel mirasını yansıtmaktadır.",
+        "etiketler": [
+            "Türk Tarihi",
+            "Türk Kültürü",
+            "Tarihsel Figürler",
+            "Mitoloji",
+            "Gelenekler",
+            "Coğrafya",
+            "Kültürel Miras",
+            "Eğilimler",
+            "Tarihsel Yağalar",
+            "Türk Mitolojisi",
+            "Tarihi Figürler",
+            "Doğa ve Çevre",
+            "Geleneksel Yaşam"
+        ]
+    },
+    {
+        "resim_adi": "015.jpg",
+        "icerik_ozeti": "Geleneksel Osmanlı/Türk el yazısıyla yazılmış, kahve ile ilgili çeşitli ifadeler ve desenlerle süslenmiş bir metin veya sanat eseri.",
+        "etiketler": [
+            "Kahve Kültürü",
+            "Osmanlı İhtilali",
+            "Türk Edebiyatı",
+            "El Yazısı Sanatı (Hat)",
+            "Geleneksel Motifler",
+            "Kültürel Miras",
+            "Osmanlı Dönemi",
+            "Kahve Ritüeli",
+            "Tarihsel Belge Estetiği"
+        ]
+    },
+    {
+        "resim_adi": "016.jpg",
+        "icerik_ozeti": "Resim, su ile ilgili çeşitli deyimleri ve atasözlerini görsel olarak sunmaktadır. Bu deyimler, suyun farklı durumlarını, etkilerini ve insan yaşamındaki yerini anlatmaktadır.",
+        "etiketler": [
+            "Su Deyimleri",
+            "Atasözleri",
+            "Türk Kültürü",
+            "Dil ve Edebiyatı",
+            "Mecazlar",
+            "Kültürel İfadeler",
+            "Su Bilgisi",
+            "Edebi İfadeler"
+        ]
+    },
+    {
+        "resim_adi": "017.jpg",
+        "icerik_ozeti": "Resim, geleneksel Türk mimarisi ve kültürel motifleri ile süslenmiş bir duvar panosu veya el yazması tarzında bir metin içerir. Metinler, evlerin kapıları, maniler (geleneksel süslemeler) ve ilgili kültürel öğeleri betimlemektedir.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Geleneksel Mimari",
+            "Kapı Motifleri",
+            "Maniler",
+            "Türk Edebiyatı/Sözlü Kültür",
+            "Dekorasyon",
+            "Tarihsel Sanat",
+            "Mimari Detaylar",
+            "Geleneksel Desenler",
+            "Kültürel Miras"
+        ]
+    },
+    {
+        "resim_adi": "018.jpg",
+        "icerik_ozeti": "Görsel, Türk sanatları ve kültürüne ait çeşitli motifleri, desenleri ve temaları bir araya getiren zengin bir görseldir. İçerik, geleneksel Türk sanatlarının estetik anlayışını ve motiflerini sergilemektedir.",
+        "etiketler": [
+            "Türk kültürü",
+            "Türk sanatı",
+            "desenler",
+            "motifler",
+            "geleneksel sanatlar",
+            "dokuma",
+            "halı desenleri",
+            "geometrik desenler",
+            "türk sanatı motifleri",
+            "dekorasyon",
+            "görsel sanatlar"
+        ]
+    },
+    {
+        "resim_adi": "019.jpg",
+        "icerik_ozeti": "Resim, Türk sanatının çeşitli motiflerini, desenlerini ve el sanatlarını sergileyen zengin bir görseldir. Özellikle Anadolu'nun geleneksel dokumaları, kilimler, halılar ve el işçiliği üzerine odaklanmaktadır.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Anadolu Sanatları",
+            "Halı Desenleri",
+            "Kilim Sanatı",
+            "El Sanatları",
+            "Motifler",
+            "Tasarım",
+            "Geleneksel Desenler",
+            "Dokumacılık",
+            "Tekstil Sanatları",
+            "Toka Desenleri",
+            "Yazmacılık",
+            "Baskı Teknikleri",
+            "Köklü Desenler",
+            "Hayvan Motifleri",
+            "Bitkisel Motifler",
+            "Geleneksel Dekorasyon"
+        ]
+    },
+    {
+        "resim_adi": "020.jpg",
+        "icerik_ozeti": "Görsel, Türk mutfağının zenginliğini, geleneksel yemeklerini, pişirme yöntemlerini ve kültürel öğelerini görsel olarak sunan bir derlemedir. Farklı yemekler, hamur işleri, etler, bakliyatlar ve tatlılar gibi çeşitli yiyecekler ve mutfak unsurları sergilenmektedir.",
+        "etiketler": [
+            "Türk Mutfağı",
+            "Geleneksel Yemekler",
+            "Mutfak Kültürü",
+            "Yemek Sanatı",
+            "Mutfak Tarihi",
+            "Geleneksel Pişirme Yöntemleri",
+            "Mutfak Kültürü ve Edebiyatı",
+            "Türk Mutfak Kültürü",
+            "Geleneksel Lezzetler",
+            "Yemek Kültürü"
+        ]
+    },
+    {
+        "resim_adi": "021.jpg",
+        "icerik_ozeti": "Türk kültürüne ait çeşitli oyunları, el sanatlarını, geleneksel yaşam biçimlerini ve tarihi unsurları içeren bir görseldir.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Geleneksel Oyunlar",
+            "El Sanatları",
+            "Kültürel Miras",
+            "Atlı Sporları",
+            "Döküm ve Zevk Oyunları",
+            "Manga",
+            "Hayat Tarzı",
+            "Tarihsel Figürler",
+            "Geleneksel Kıyafetler",
+            "Kültürel Unsurlar"
+        ]
+    },
+    {
+        "resim_adi": "022.jpg",
+        "icerik_ozeti": "Görsel, Türk dili, edebiyatı ve kültürü dersi bağlamında geniş bir yelpazede Türk tarihi, coğrafyası, kültürel mirası, bilim, teknoloji ve sanayi alanlarını kapsayan çok sayıda görsel ve metin etiketlerinden oluşmaktadır.",
+        "etiketler": [
+            "Tarih",
+            "Türk Kültürü",
+            "Coğrafya",
+            "Sanat Tarihi",
+            "Mimari",
+            "Edebiyat",
+            "Kültürel Miras",
+            "Teknoloji",
+            "Ulaşım",
+            "Askeri Tarih",
+            "Denizcilik",
+            "Milli Teknoloji",
+            "Sanayi",
+            "Tarihi Eserler",
+            "Kültürel Unsurlar",
+            "İçinde Bulunanlar",
+            "Ulaşım Araçları",
+            "Havacılık",
+            "Deniz Gemileri",
+            "Askeri Teçhizat",
+            "Milli Projeler",
+            "Teknolojik Gelişmeler",
+            "Tarihi Dönemler",
+            "Eserler ve Yapılar",
+            "İletişim Teknolojileri",
+            "Enerji ve Makine Teknolojileri",
+            "Demiryolları",
+            "Fabrikalar",
+            "Ekipmanlar",
+            "Mühendislik",
+            "Tarihsel Belgeler",
+            "Kültürel Nesneler"
+        ]
+    },
+    {
+        "resim_adi": "023.jpg",
+        "icerik_ozeti": "Bu görsel, Türk dili, edebiyatı ve kültürüne ait tarihi, edebi ve kültürel figürleri, kavramları ve coğrafi unsurları içeren zengin bir illüstrasyondur. Görselin ana teması, Türk medeniyetinin tarih boyunca geliştirdiği düşünce, sanat, bilim, felsefe ve edebiyat alanındaki büyük düşünürler, şairler, devlet adamları ve kültürel mirasın temsili ve kutlamasıdır.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Tarih",
+            "Edebiyat",
+            "Felsefe",
+            "Bilim Tarihi",
+            "Kültürel Miras",
+            "Tarihi Figürler",
+            "Devlet Adamları",
+            "Şairler",
+            "Medeniyetler",
+            "Coğrafya",
+            "Türk Kültürü İllüstrasyonu",
+            "Edebi Miras",
+            "Felsefi Akımlar",
+            "Kültürel Semboller"
+        ]
+    },
+    {
+        "resim_adi": "024.jpg",
+        "icerik_ozeti": "Bu görsel, Türk tarihi, kültürü, mitolojisi, savaş sanatı, gelenekler ve toplumsal değerler üzerine çeşitli temaları bir araya getiren çok katmanlı bir materyaldir. Görselin ana bölümleri şunlardır:",
+        "etiketler": [
+            "Türk Kültürü",
+            "Tarih",
+            "Mitoloji",
+            "Savaş Sanatı",
+            "Gelenekler",
+            "Toplumsal Değerler",
+            "Edebiyat/Hikâye",
+            "Kültürel Semboller",
+            "İnsan Figürleri",
+            "Atlılar",
+            "Mimari (veya yapı)",
+            "Felsefi Temalar",
+            "Milli Kimlik",
+            "Savaşçı Kültürü"
+        ]
+    },
+    {
+        "resim_adi": "025.jpg",
+        "icerik_ozeti": "Resim, Türk kültürüne ait geleneksel desenler ve motiflerle süslenmiş bir metin içerir. Metin, çeşitli kültürel değerleri, görgü kurallarını ve yaşam biçimlerini anlatan dört ana başlık altında düzenlenmiştir.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Geleneksel Desenler",
+            "Kültürel Değerler",
+            "Görgü Kuralları",
+            "Yaşam Biçimi",
+            "Motifler",
+            "İslami/Türk Sanatları",
+            "Mecazi Anlamlar"
+        ]
+    },
+    {
+        "resim_adi": "026.jpg",
+        "icerik_ozeti": "Resim, Osmanlı veya klasik Türk sanatından esinlenmiş, ağır ve süslü hatlarla yazılmış Arapça/Osmanlıca metinlerle bezenmiş bir çerçeve içinde yer almaktadır. Metinler, genellikle edebi, felsefi veya tarihi temaları işlemektedir.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Osmanlı Sanatı",
+            "Hat Sanatı",
+            "Edebiyat",
+            "Klasik Türk Sanatları",
+            "Dekorasyon",
+            "Tarihsel Metinler",
+            "Kültürel Miras",
+            "Geleneksel Motifler"
+        ]
+    },
+    {
+        "resim_adi": "027.jpg",
+        "icerik_ozeti": "Türkiye Cumhuriyeti'nin kuruluşu ve ulusal kimliğin temsili eden bir görseldir.",
+        "etiketler": [
+            "Türkiye Cumhuriyeti",
+            "Atatürk",
+            "Cumhuriyet Bayramı",
+            "Türk Bayrağı",
+            "Milli Mücadele",
+            "Tarih",
+            "Ulusal Kimlik",
+            "Kültür",
+            "Eğitim Materyali",
+            "Bayram Kutlaması"
+        ]
+    },
+    {
+        "resim_adi": "028.jpg",
+        "icerik_ozeti": "Antalya ve çevresindeki doğal güzellikler, tarihi yapılar ve kültürel unsurları içeren bir manzara fotoğrafı.",
+        "etiketler": [
+            "Antalya",
+            "Doğa Manzaraları",
+            "Tarihi Yapılar",
+            "Kültür Turizmi",
+            "Akarsular",
+            "Mağaralar",
+            "Tarih",
+            "Coğrafya",
+            "Antik Çağlar",
+            "Gezilecek Yerler",
+            "Köy ve Kasaba Manzaraları",
+            "Doğa Koruma",
+            "Turizm",
+            "Eğitim Materyali"
+        ]
+    },
+    {
+        "resim_adi": "029.jpg",
+        "icerik_ozeti": "Dağ ve Kazak Kültüründen İlgi ve Bilgelikler",
+        "etiketler": [
+            "Kazak Kültürü",
+            "Dağ Kültürü",
+            "Doğa ve Hayat",
+            "Bilgelikler",
+            "Sabır ve Zafer",
+            "Emeğin Değeri",
+            "Arkadaklık ve Saygı",
+            "Strateji ve Akıl"
+        ]
+    },
+    {
+        "resim_adi": "030.jpg",
+        "icerik_ozeti": "Geleneksel Türk dokumacılığı desenleri, motifleri ve kullanılan kumaş türlerini gösteren bir görseldir.",
+        "etiketler": [
+            "Türk Dokumacılığı",
+            "Geleneksel Desenler",
+            "Motifler",
+            "Kumaşlar",
+            "El Sanatları",
+            "Dokuma Sanatı",
+            "Türk Kültürü",
+            "Desenler",
+            "Halılar",
+            "Kilimler",
+            "Dokumalar"
+        ]
+    },
+    {
+        "resim_adi": "031.jpg",
+        "icerik_ozeti": "Bu görsel, Türkiye'de günlük iletişimde kullanılan çeşitli selamlaşma (selam) ve vedalaşma (veda) ifadelerini, hem sözlü hem de görsel olarak sunan bir kültürel materyaldir. Farklı sosyal durumlara ve ilişki türlerine uygun nezaket ifadeleri içerir.",
+        "etiketler": [
+            "Selamlama İfadeleri",
+            "Veda İfadeleri",
+            "Türk Kültürü",
+            "İletişim Kültürü",
+            "Sosyal Etiketler",
+            "Gelenekler",
+            "İletişim Biçimleri",
+            "Kültürel İfadeler",
+            "İnsan İlişkileri",
+            "Türkçe Dil ve Kültür"
+        ]
+    },
+    {
+        "resim_adi": "032.jpg",
+        "icerik_ozeti": "Bu görsel, İzmir şehrinin tarihi, kültürel ve coğrafi unsurlarını, mimarisini, doğal güzelliklerini ve yaşam tarzını betimleyen zengin bir illüstrasyondur. Şehrin farklı bölgelerini, tarihi yapılarını, ticaret yollarını, doğal çevrelerini ve kültürel etkinliklerini görsel olarak sunmaktadır.",
+        "etiketler": [
+            "İzmir",
+            "Tarih",
+            "Kültür",
+            "Mimari",
+            "Coğrafya",
+            "Tarihi Mekanlar",
+            "Etnografya",
+            "Şehir Yaşamı",
+            "Tarihsel Detaylar",
+            "Müzeler",
+            "Doğal Çevre",
+            "Kültürel Miras",
+            "İzmir Kültürü",
+            "Bölgesel Sanat"
+        ]
+    },
+    {
+        "resim_adi": "033.jpg",
+        "icerik_ozeti": "Gelen görsel, Türk kültürüne ait çeşitli geleneksel ürünleri, yemekleri, kıyafetleri ve kültürel öğeleri içeren bir kolajdır. Görselin altındaki etiketler, bu öğelerin isimlerini ve kısa açıklamalarını içermektedir.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Geleneksel Ürünler",
+            "Yemekler",
+            "Kıyafetler",
+            "Kültürel Öğeler",
+            "El Sanatları",
+            "Gıda Kültürü",
+            "Kılık Kıyafet Kültürü"
+        ]
+    },
+    {
+        "resim_adi": "034.jpg",
+        "icerik_ozeti": "Resim, Ankara'daki somut kültürel mirası ve tarihi unsurları sergileyen bir görseldir. İçerik, Türk kültürünün farklı yönlerini, tarihi figürleri, sanatları, gelenekleri ve yaşam biçimlerini temsil eden çeşitli ikonografik öğeleri içermektedir.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Ankara Kültürel Mirası",
+            "Tarih",
+            "Müzik",
+            "Sanat",
+            "Gelenekler",
+            "Kültürel Miras",
+            "İkonografi",
+            "Tarihi Figürler",
+            "Mimari ve Eserler",
+            "Giyim Kuşam",
+            "Mutfak Kültürü",
+            "Edebiyat ve Hikaye Anlatımı",
+            "Devlet ve Yönetim",
+            "Doğal Yaşam",
+            "Sanatsal İfadeler",
+            "Kültürel Değerler"
+        ]
+    },
+    {
+        "resim_adi": "035.jpg",
+        "icerik_ozeti": "Yufka ve Lavasın Türk Mutfağındaki Yeri",
+        "etiketler": [
+            "Türk Mutfağı",
+            "Yufka",
+            "Lavaş",
+            "Hamur İşleri",
+            "Fırıncılık",
+            "Yemek Kültürü",
+            "Geleneksel Yemekler",
+            "Hamur İşleri Yapımı",
+            "Fırınlama Teknikleri",
+            "Mutfak Sanatları",
+            "Erzurum Lavası",
+            "Yiyecek Kültürü"
+        ]
+    },
+    {
+        "resim_adi": "036.jpg",
+        "icerik_ozeti": "Resim, çayır ortamında otlayan kuzucukları ve onların yaşamlarını, doğayla olan ilişkilerini anlatan bir kültürel anlatı veya masal temalı görseldir. Metinler, hayvanların davranışları, yaşam biçimleri ve doğadaki yerleri hakkında kültürel bilgiler ve atasözleri/deyişler içerir.",
+        "etiketler": [
+            "Kuzucuklar",
+            "Çayır",
+            "Hayvanlar",
+            "Doğa",
+            "Türk Kültürü",
+            "Mitoloji/Masal",
+            "Atasözleri",
+            "Kültürel Anlatılar",
+            "Hayvancılık",
+            "Geleneksel Yaşam"
+        ]
+    },
+    {
+        "resim_adi": "037.jpg",
+        "icerik_ozeti": "Bu görsel, Anadolu'daki farklı toplulukların (Türkler) komşuluk ilişkilerini ve kültürel yaşamlarını tasvir eden bir festival temalı sanat eseridir. Resim, çeşitli kıyafetler, müzik aletleri ve sosyal etkileşimlerle zenginleştirilmiş, topluluk ruhunu ve kültürel çeşitliliği vurgulamaktadır.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Anadolu Kültürü",
+            "Komşuluk İlişkileri",
+            "Kültürel Festival",
+            "Etnografik Sanat",
+            "Geleneksel Kıyafetler",
+            "Müzik ve Dans",
+            "Topluluk Yaşamı",
+            "Türk Halk Kültürü",
+            "Festival Atmosferi",
+            "Sosyal Etkileşim"
+        ]
+    },
+    {
+        "resim_adi": "038.jpg",
+        "icerik_ozeti": "Geleneksel Anadolu dokuma teknikleri, malzemeler ve araçları hakkında bilgi veren bir görseldir.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Dokumacılık",
+            "Anadolu Sanatı",
+            "Geleneksel Tekstiller",
+            "Malzemeler",
+            "Araçlar",
+            "İplik",
+            "Dokuma Teknikleri",
+            "Kültürel Miras"
+        ]
+    },
+    {
+        "resim_adi": "039.jpg",
+        "icerik_ozeti": "Geleneksel Türk sanatlarından olan Ebru tekniği ile su ve rengin dansını anlatan bir görseldir. Metin, bu sanatın estetik ve manevi yönlerini, kullanılan malzemeleri (su, boyalar) ve sanatın ifade ettiği duyguları (huzur, bereket, sevgi, güzellik) açıklamaktadır.",
+        "etiketler": [
+            "Ebru Sanatı",
+            "Türk Sanatları",
+            "Geleneksel Türk Sanatları",
+            "Su ve Renk Dansı",
+            "Ebru Tekniği",
+            "Türk Kültürü",
+            "Sanat Tarihi",
+            "Dekorasyon",
+            "İslami Motifler (dolaylı olarak)",
+            "Estetik",
+            "Maneviyat",
+            "Geleneksel Sanatlar"
+        ]
+    },
+    {
+        "resim_adi": "040.jpg",
+        "icerik_ozeti": "Resim, çeşitli sosyal ve kültürel konuları ele alan metinlerden oluşmaktadır. Metinler; 'Sosyal Hayatın Dilinden: Deyimler ve Gizli Mesajları', 'Gözümden Düşün', 'Bana Bak, Haddini Bil!', 'Senin Hayatın Dilinden: Deyimler ve Gizli Mesajları', 'Senin Konuşmaya Hakkın Var mı?', 'Senin Kımilerle Karşı Savunurum' gibi başlıklar altında deyimler, atasözleri ve sosyal ilişkiler üzerine yorumlar sunmaktadır. Ayrıca, 'Senin Hâyatın Dilinden: Deyimler ve Gizli Mesajları', 'Senin Hâyatın Dilinden: Deyimler ve Gizli Mesajları' gibi tekrarlayan başlıklar da bulunmaktadır.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Deyimler",
+            "Atasözleri",
+            "Sosyal İlişkiler",
+            "Kültürel İletişim",
+            "Felsefe",
+            "Toplumsal Yaşam",
+            "Dil ve Kültür",
+            "İletişim Sanatları"
+        ]
+    },
+    {
+        "resim_adi": "041.jpg",
+        "icerik_ozeti": "Bu görsel, bir yemeğin hazırlanışını adım adım anlatan bir tarif veya kültürel yemek anlatımıdır. Adımlar; temel tarhana çorbası pişirme rehberi, lezzet kavurma, kavama ve şifa dokunuşları ile son sunum aşamalarını içermektedir.",
+        "etiketler": [
+            "yemek_tarifi",
+            "tarif",
+            "tarhana",
+            "çorba",
+            "yemek_hazırlama",
+            "mutfak_kültürü",
+            "geleneksel_yemekler",
+            "sofra_sanatı",
+            "gıda_kültürü",
+            "Türk_mutfağı",
+            "tarif_adımları"
+        ]
+    },
+    {
+        "resim_adi": "042.jpg",
+        "icerik_ozeti": "Bu görsel, Türk kültürünün çeşitli yönlerini, geleneklerini, yaşam biçimlerini, sanatlarını, kıyafetlerini ve festivallerini tasvir eden bir dizi illüstrasyondan oluşmaktadır. Görsellerde, tarihi ve geleneksel yaşam tarzları, halk oyunları, el sanatları, mimari yapılar, yemekler ve kültürel etkinlikler sergilenmektedir.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Gelenekler",
+            "Halk Oyunları",
+            "El Sanatları",
+            "Mimari",
+            "Kültürel Etkinlikler",
+            "Tarihsel Yaşam Tarzları",
+            "Giyim Kuşam",
+            "Festivaller",
+            "Türk Halkı",
+            "Geleneksel Yaşam"
+        ]
+    },
+    {
+        "resim_adi": "043.jpg",
+        "icerik_ozeti": "Bu görsel, Gaziantep ve Kilis bölgelerinin geleneksel yorgan desenlerini ve motiflerini sergileyen bir kumaş veya tekstil tasarımını göstermektedir. Desenler zengin renk paletleri (kırmızı, mavi, yeşil, altın sarısı) ve karmaşık geometrik/bitkisel motiflerle oluşturulmuştur.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Geleneksel Desenler",
+            "Tekstil Sanatı",
+            "Yorgan Deseni",
+            "Gaziantep Kültürü",
+            "Kilis Kültürü",
+            "Motifler",
+            "Desen Tasarımı",
+            "Türk El Sanatları",
+            "Geleneksel Motifler",
+            "Tekstil Dekorasyonu"
+        ]
+    },
+    {
+        "resim_adi": "044.jpg",
+        "icerik_ozeti": "Resim, Türk dilini, edebiyatını ve kültürünü kapsayan çeşitli kelimelerden oluşan bir bilgi kartı veya ders materyalidir. Materyalde, günlük yaşamda kullanılan ve kültürel bağlam taşıyan ifadeler, deyimler ve atasözleri bulunmaktadır.",
+        "etiketler": [
+            "Türkçe",
+            "Türk Kültürü",
+            "Dil Bilgisi",
+            "Edebiyat",
+            "Deyimler",
+            "Atasözleri",
+            "Kültürel İfadeler",
+            "Eğitim Materyali",
+            "Türkçe Öğrenimi"
+        ]
+    },
+    {
+        "resim_adi": "045.jpg",
+        "icerik_ozeti": "Bu görsel, Yörük kültürüne ait sözleri, atasözlerini ve yaşam tarzını betimleyen bir illüstrasyon içerir. Görselde, geniş bozkır manzaraları, çadırlar ve hayvan figürleri (özellikle koyunlar) ile birlikte çeşitli Türkçe sözler ve atasözleri yer almaktadır.",
+        "etiketler": [
+            "Yörük Kültürü",
+            "Türk Kültürü",
+            "Atasözleri",
+            "Deyimler",
+            "Sözler",
+            "Bozkır Yaşamı",
+            "Gelenekler",
+            "Kültürel Miras",
+            "Edebiyat",
+            "Türk Halk Kültürü",
+            "İllüstrasyon",
+            "Göçebe Hayat",
+            "Sözlü Kültür"
+        ]
+    },
+    {
+        "resim_adi": "046.jpg",
+        "icerik_ozeti": "Resim, Türk-İslam mimarisinin estetik anlayışını yansıtan tarihi bir belgedir. Çini sanatının tarihini, desenlerini ve kullanılan teknikleri detaylandırmaktadır.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Türk Sanatı",
+            "Çini Sanatı",
+            "İslam Sanatı",
+            "Mimari Tarihi",
+            "Dekorasyon",
+            "Sanat Tarihi",
+            "Desenler",
+            "Teknikler",
+            "Mimar Sinan",
+            "Türk-İslam Mimarisi",
+            "Geleneksel Türk Sanatı",
+            "Seramik",
+            "Tarih",
+            "Estetik Anlayış"
+        ]
+    },
+    {
+        "resim_adi": "047.jpg",
+        "icerik_ozeti": "Bu görsel, Türkiye'nin tarihi yapıları, mimarileri ve kültürel unsurları üzerine odaklanan bir derleme materyalidir. Farklı dönemlere ait yapılar, mimari stiller ve kültürel öğeler sergilenmektedir.",
+        "etiketler": [
+            "Tarihi Yapılar",
+            "Mimari",
+            "Türk Kültürü",
+            "Mimar Sinan",
+            "Osmanlı Mimarisi",
+            "Camiler",
+            "Sultanlar",
+            "Kültür Mirası",
+            "Mimari Detaylar",
+            "Tarih",
+            "Eserler",
+            "İslam Sanatı",
+            "Mimarlık Tarihi"
+        ]
+    },
+    {
+        "resim_adi": "048.jpg",
+        "icerik_ozeti": "Resim, Türk edebiyatı ve kültürü bağlamında Masal Babası Eflâtun Cem Güney'i konu almaktadır. Resmin alt yazısında bu ismin ve yaşam döneminin bilgileri yer almaktadır.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Edebiyat Tarihi",
+            "Masallar",
+            "Edebi Eserler",
+            "Tarihsel Figürler",
+            "Osmanlı Dönemi",
+            "Kültürel Miras",
+            "Yazar",
+            "Geleneksel Sanat",
+            "Türk Halk Kültürü"
+        ]
+    },
+    {
+        "resim_adi": "049.jpg",
+        "icerik_ozeti": "Bu görsel, çeşitli aktiviteleri, yaşam tarzlarını ve kültürel pratikleri gösteren bir kolajdır. İçerik, hem geleneksel hem de modern yaşamdan kesitler sunmakta olup, insan etkileşimlerini, ev içi düzenlemeleri, tarım/zanaat faaliyetlerini ve günlük yaşamın farklı yönlerini yansıtmaktadır.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Yaşam Tarzı",
+            "Gelenekler",
+            "Ev Düzeni",
+            "Sosyal Etkileşim",
+            "Tarım ve Zanaat",
+            "Günlük Yaşam",
+            "Kültürel Pratikler",
+            "Topluluk",
+            "Maddi Yaşam",
+            "El Sanatları",
+            "Mimari/İnşaat",
+            "Geleneksel Aktiviteler"
+        ]
+    },
+    {
+        "resim_adi": "050.jpg",
+        "icerik_ozeti": "Resim, Türkiye Cumhuriyeti'nin kuruluş dönemindeki önemli siyasi, sosyal, kültürel ve ekonomik temellerini, atılımlarını ve değerlerini görsel olarak özetleyen bir tarihi materyaldir. Farklı dönemlere ait çeşitli kurumlar, figürler, kavramlar ve sloganlar içerir.",
+        "etiketler": [
+            "Türkiye Cumhuriyeti Tarihi",
+            "Cumhuriyetin Temelleri ve Atılımları",
+            "Milli Eğitim",
+            "Sosyal Hayat",
+            "Ekonomi",
+            "Kültür",
+            "Devrimler",
+            "Halk",
+            "Kadın Hakları",
+            "Eğitim",
+            "Cumhuriyet",
+            "Devlet",
+            "İdealler",
+            "Sloganlar",
+            "Tarihsel Gelişim",
+            "Toplumsal Değişim",
+            "Milli Mücadele",
+            "Cumhuriyetçi İdeoloji",
+            "Demiryolları ve Altıpları",
+            "İşçi ve Kadın Hakları",
+            "Eğitim ve Kültür",
+            "Sosyal Adalet",
+            "Devletçilik",
+            "Eğitim Temelleri",
+            "Cumhuriyetçi Değerler"
+        ]
+    },
+    {
+        "resim_adi": "051.jpg",
+        "icerik_ozeti": "Resim, Türk kültüründe yaygın olan halk oyunları, gelenekler, kıyafetler ve bu unsurlarla ilgili çeşitli Türkçe terimleri ve kavramları görsel olarak sunmaktadır. Resimde, farklı halk oyunlarının isimleri, kostümler, müzikler ve kültürel pratiklere dair açıklamalar yer almaktadır.",
+        "etiketler": [
+            "Türk Halk Oyunları",
+            "Türk Kültürü",
+            "Halk Oyunları",
+            "Gelenekler",
+            "Kültür",
+            "Kostümler",
+            "Müzik",
+            "Etnik Giysiler",
+            "Kültürel Miras",
+            "Türk Halk Dansları",
+            "Geleneksel Kıyafetler",
+            "Oyunlar ve Ritüeller",
+            "Kültürel İfadeler"
+        ]
+    },
+    {
+        "resim_adi": "052.jpg",
+        "icerik_ozeti": "Resim, çocukların açık hava oyunları aracılığıyla Türk kültürünü deneyimlediğini ve çeşitli beceriler geliştirdiğini gösteren bir eğitim materyalidir.",
+        "etiketler": [
+            "Türk kültürü",
+            "oyunlar",
+            "açık hava",
+            "beceri geliştirme",
+            "sosyal gelişim",
+            "fiziksel gelişim",
+            "eğitim metodu",
+            "oyunlar",
+            "kültür",
+            "gelişim",
+            "sokak oyunları",
+            "sosyal beceriler",
+            "motor beceriler"
+        ]
+    },
+    {
+        "resim_adi": "053.jpg",
+        "icerik_ozeti": "Resim, anneye duyulan derin sevgi ve saygıyı ifade eden, geleneksel motiflerle süslenmiş, çeşitli anı ve öğütleri içeren bir metin koleksiyonudur.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Anne Sevgisi",
+            "Duygusal Metinler",
+            "Farsça/Arapça Etkili Sözler (İçerik bağlamında)",
+            "Geleneksel Motifler",
+            "Kültürel İfadeler",
+            "Aile Değerleri",
+            "Edebiyat ve Kültür"
+        ]
+    },
+    {
+        "resim_adi": "054.jpg",
+        "icerik_ozeti": "Bu görsel, Erzurum Türklerinin kültürel unsurlarını, halk oyunlarını, geleneksel kıyafetleri, yaşam tarzlarını ve mitolojik/dini temaları içeren zengin bir kültürel sanat eseridir. Görselde Erzurum'un tarihi ve kültürel mirasına ait motifler, figürler ve desenler bulunmaktadır.",
+        "etiketler": [
+            "Erzurum Kültürü",
+            "Türk Halk Oyunları",
+            "Geleneksel Kıyafetler",
+            "Kültürel Motifler",
+            "Etnografik Sanat",
+            "Türk Kültürü",
+            "Halk Sanatları",
+            "Erzurum Tarihi",
+            "Geleneksel Desenler",
+            "Mitolojik Unsurlar",
+            "Kültürel Miras"
+        ]
+    },
+    {
+        "resim_adi": "055.jpg",
+        "icerik_ozeti": "Bu görsel, Türk kültürünün çeşitli geleneklerini, yaşam biçimlerini, kıyafetleri, yemekleri ve sosyal yapıları temsil eden zengin bir kültürel materyaldir. Farklı bölümler, Türklerin tarihsel ve kültürel mirasındaki önemli unsurlara odaklanmaktadır.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Türk Gelenekleri",
+            "Tarih ve Miras",
+            "Kültürel Unsurlar",
+            "Giyim Kuşam",
+            "Yemek Kültürü",
+            "Aile ve Sosyal Yapı",
+            "Dini ve Maneviyat",
+            "Geleneksel Yaşam Tarzları",
+            "Tarihsel Figürler"
+        ]
+    },
+    {
+        "resim_adi": "056.jpg",
+        "icerik_ozeti": "Bu görsel, Türkiye'nin rüzgar enerjisi potansiyelini ve bu alandaki kültürel/coğrafi unsurları temsil eden çeşitli bölgeleri ve yaşam biçimlerini gösteren bir harita veya infografiktir.",
+        "etiketler": [
+            "Rüzgar Enerjisi",
+            "Türkiye Coğrafyası",
+            "Bölgesel Kültürler",
+            "Ege Bölgesi",
+            "Karadeniz Bölgesi",
+            "Akdeniz Bölgesi",
+            "Doğu Anadolu Bölgesi",
+            "Güneydoğu Anadolu Bölgesi",
+            "Trakya",
+            "Balkanlar",
+            "İç Anadolu",
+            "Kapadokya",
+            "Erzurum",
+            "Sivas",
+            "Bolu",
+            "Yenipazar",
+            "Bursa",
+            "Adana",
+            "Mersin",
+            "İzmir",
+            "Antalya",
+            "Gümüşhane",
+            "Erzincan",
+            "Diyarbakır",
+            "Van",
+            "Erzurum ve çevresi",
+            "Karabük",
+            "Kastamonu",
+            "Samsun",
+            "Amasya",
+            "Bozcaada",
+            "Yalapark",
+            "Gümbet",
+            "Seferihisar",
+            "Eski Buruncuk Köyü",
+            "Balıkesir",
+            "Edirne",
+            "Kırklareli",
+            "Bursa",
+            "Yalova",
+            "Çanakkale",
+            "Burdurum",
+            "Yenice",
+            "Adıyaman",
+            "Gaziantep",
+            "Diyarbakır",
+            "Şanlıurfa",
+            "Hakkari",
+            "Mardin",
+            "Güneydoğu Anadolu Bölgesi kültürü",
+            "Ege Bölgesi kültürü",
+            "Doğu Anadolu Bölgesi kültürü",
+            "İç Anadolu kültürü",
+            "Akdeniz kültürü",
+            "Karadeniz kültürü",
+            "Türk Kültürü ve Coğrafyası"
+        ]
+    },
+    {
+        "resim_adi": "057.jpg",
+        "icerik_ozeti": "Bu görsel, Türkiye'nin coğrafi ve kültürel yolculuğunu, tarihi yaşam biçimlerini, geleneksel yaşam alanlarını, mimarileri, el sanatlarını, mutfak kültürünü ve doğal kaynakları gösteren geniş bir harita ve illüstrasyon koleksiyonudur. Bölgesel yaşam tarzları, evler, tarım, ticaret yolları ve kültürel unsurlar detaylandırılmıştır.",
+        "etiketler": [
+            "Türkiye Coğrafyası",
+            "Tarih ve Kültür",
+            "Geleneksel Yaşam Biçimleri",
+            "Mimari",
+            "El Sanatları",
+            "Mutfak Kültürü",
+            "Doğal Kaynaklar",
+            "Tarihi Yolculuk",
+            "Ege ve Anadolu Kültürü",
+            "Kültürel Miras",
+            "Geleneksel Evler",
+            "Tarım ve Hayvancılık",
+            "Ticaret Yolları",
+            "Kültürel Haritalama"
+        ]
+    },
+    {
+        "resim_adi": "058.jpg",
+        "icerik_ozeti": "Bu görsel, Türk mutfağının zenginliğini ve geleneksel yemeklerini, özellikle de çorba kültürünü ve ilgili kültürel unsurları konu alan bir illüstrasyondur.",
+        "etiketler": [
+            "Türk Mutfağı",
+            "Çorba Kültürü",
+            "Geleneksel Yemekler",
+            "Tarhana",
+            "Çorbalar",
+            "Mutfak Sanatı",
+            "Kültürel Miras",
+            "Yemek Sanatı",
+            "Tarih ve Kültür",
+            "Geleneksel Yaşam",
+            "Gastronomi"
+        ]
+    },
+    {
+        "resim_adi": "059.jpg",
+        "icerik_ozeti": "Resim, Türkistan coğrafyasından gelen atasözleri ve deyimleri ile ilgili metinleri içermektedir. Metinler, bölgenin kültürel mirasını, yaşam biçimlerini, doğayı, hayvanları ve insan ilişkilerini yansıtan sözleri barındırmaktadır.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Türkistan Kültürü",
+            "Atasözleri",
+            "Deyimleri",
+            "Coğrafya",
+            "Edebiyat",
+            "Kültürel Miras",
+            "Gelenekler",
+            "Türkistan",
+            "Sözler"
+        ]
+    },
+    {
+        "resim_adi": "060.jpg",
+        "icerik_ozeti": "Bu görsel, kış temalı bir hikaye veya masal havasında, Yığıt adlı karakterin (muhtemelen bir figürün) özel bir tatil rehberini veya maceralarını anlatan eğlenceli ve kültürel öğeler içeren bir illüstrasyondur. Görselde kış temalı evler, kar, kış kıyafetleri giyen karakterler, kış aktiviteleri (kayak, kızak), hediyeler ve geleneksel unsurlar bulunmaktadır.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Kış Kültürü",
+            "Masal/Hikaye",
+            "Kültürel İllüstrasyon",
+            "Dini/Mevsimsel Festivaller (Kış)",
+            "Gelenekler",
+            "Karakterler",
+            "Kıyafetler",
+            "Kış Aktiviteleri",
+            "Eğlence",
+            "İllüstrasyon",
+            "Türk Halk Hikayeleri Teması"
+        ]
+    },
+    {
+        "resim_adi": "061.jpg",
+        "icerik_ozeti": "Resim, çeşitli Türkçe deyimleri ve kuzulu sözleri (muhtemelen atasözlerini) görsel olarak sunmaktadır. Resimde farklı hayvanlar, insanlar ve doğa unsurları ile bu sözlerin bağlamları ilişkilendirilmiştir.",
+        "etiketler": [
+            "Türkçe Deyimler",
+            "Atasözleri",
+            "Kuzulu Sözler",
+            "Türk Kültürü",
+            "Deyimler ve Sözler",
+            "Eğitim Materyali",
+            "Hayvanlar ve İnsanlar",
+            "Geleneksel Bilgi",
+            "Kültürel İfadeler"
+        ]
+    },
+    {
+        "resim_adi": "062.jpg",
+        "icerik_ozeti": "Bu görsel, Karadeniz Bölgesi'ndeki çeşitli kanyonları ve doğal güzellikleri sergileyen bir coğrafi ve kültürel materyaldir. Görselde, bölgenin eşsiz jeolojik yapısını ve doğal manzaralarını öne çıkaran birçok kanyon fotoğrafı bulunmaktadır.",
+        "etiketler": [
+            "Doğa",
+            "Kanyonlar",
+            "Karadeniz Bölgesi",
+            "Doğal Güzellikler",
+            "Jeoloji",
+            "Coğrafya",
+            "Doğa Yürüyüşü",
+            "Doğa Fotoğrafçılığı",
+            "Doğal Peyzajlar",
+            "Doğa Koruma"
+        ]
+    },
+    {
+        "resim_adi": "063.jpg",
+        "icerik_ozeti": "Evde Zarafet ve Misafir Ağırlama Sanatı",
+        "etiketler": [
+            "Zarafet",
+            "Misafir Ağırlama",
+            "Sanat",
+            "Karşılama",
+            "İkram",
+            "Zarafet Nezaketi",
+            "Sıcak Karşılama",
+            "İlke Sohbetin Gücü",
+            "Nazik İkram Zamanı"
+        ]
+    },
+    {
+        "resim_adi": "064.jpg",
+        "icerik_ozeti": "Resim, geleneksel Türk motifleri ve desenleriyle süslenmiş bir kumaş veya duvar halısı tasarımını temsil etmektedir. Tasarım, 'El Emeği, Göz Nuru: Türk Manilerinde Örgü ve Hasret' başlıklı bir temayı işlemektedir. Resmin ana odak noktası, karmaşık geometrik ve bitkisel motiflerin yoğun kullanımıdır. Bu motifler, geleneksel Türk el sanatlarının (özellikle dokumacılık ve nakış) estetik anlayışını yansıtır.",
+        "etiketler": [
+            "Türk Dokumacılığı",
+            "Geleneksel Motifler",
+            "İslami Sanat Etkileri",
+            "Geometrik Desenler",
+            "Bitkisel Motifler (Rumi/Sazlı Desenler)",
+            "Türk Halıcılık/Kilim Sanatı",
+            "Maniler ve Hikayeler",
+            "El Sanatları",
+            "Kültürel Miras",
+            "Tasarım",
+            "Desen Sanatı"
+        ]
+    },
+    {
+        "resim_adi": "065.jpg",
+        "icerik_ozeti": "Görsel, birden fazla yüz ifadesini ve portreyi içeren karmaşık bir görseldir. Farklı yaş ve cinsiyetlerden insan figürleri, çeşitli duygusal durumları yansıtan ifadelerle öne çıkmaktadır. Görselin genel atmosferi derinlikli ve düşündürücüdür.",
+        "etiketler": [
+            "Portre",
+            "İnsan Yüzleri",
+            "Duygusal İfadeler",
+            "Sanat",
+            "Fotoğrafçılık",
+            "Kültürel İfade",
+            "Figürler",
+            "Çeşitlilik"
+        ]
+    },
+    {
+        "resim_adi": "066.jpg",
+        "icerik_ozeti": "Görsel, Ebru sanatının estetik motiflerini ve bu motiflerin kültürel anlamlarını içeren bir görseldir. Metinler, Ebru sanatının felsefesini, kullanılan desenleri (dalga, çiçek, geometrik şekiller) ve bu desenlerin temsil ettiği yaşam felsefelerini açıklamaktadır.",
+        "etiketler": [
+            "Ebru Sanatı",
+            "Türk Sanatları",
+            "Motifler",
+            "Türk Kültürü",
+            "Sanat Tarihi",
+            "Desenler",
+            "Estetik",
+            "Kültürel Anlam",
+            "Geleneksel Sanatlar",
+            "Süsleme Sanatları"
+        ]
+    },
+    {
+        "resim_adi": "067.jpg",
+        "icerik_ozeti": "Resim, Türk kültürüne ait çeşitli atasözleri, deyimler, kültürel değerler ve yaşam biçimlerine dair bilgileri görsel olarak sunan bir materyaldir. İçerikler genellikle geleneksel yaşam tarzı, ahlaki değerler, sosyal ilişkiler, doğa ile ilişki ve günlük yaşam pratikleri hakkında ipuçları ve öğütler içerir.",
+        "etiketler": [
+            "Atasözleri",
+            "Deyimler",
+            "Türk Kültürü",
+            "Kültürel Değerler",
+            "Yaşam Biçimi",
+            "Ahlak",
+            "Gelenekler",
+            "Bilgelik",
+            "Sosyal İlişkiler",
+            "Mizah ve Öğütler"
+        ]
+    },
+    {
+        "resim_adi": "068.jpg",
+        "icerik_ozeti": "Bu görsel, Anadolu'nun geleneksel dokuma sanatlarını, motiflerini ve sembollerini içeren zengin bir kültürel haritadır. Bölüm başlığı 'ANADOLU İLMEKLERİ'dir.",
+        "etiketler": [
+            "Anadolu Kültürü",
+            "Geleneksel Dokuma Sanatları",
+            "Motifler ve Semboller",
+            "Anadolu El Sanatları",
+            "Dokumacılık",
+            "Kültürel Miras",
+            "Anadolu Desenleri",
+            "İlmekler",
+            "Geleneksel Motifler",
+            "Etnografik Sanatlar"
+        ]
+    },
+    {
+        "resim_adi": "069.jpg",
+        "icerik_ozeti": "Resim, ilahi bir mesajı ve ahlaki değerleri ifade eden bir görseldir. Ana tema, iyiliğin karşılığını alması ve iyi niyetin sonuçları üzerine odaklanmaktadır.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Ahlak",
+            "İyilik",
+            "Dini Öğütler",
+            "Manevi Değerler",
+            "Felsefe",
+            "Geleneksel Sanat",
+            "İslami Etik",
+            "Kültürel Motifler",
+            "Hikmetli Sözler",
+            "İnsan İlişkileri"
+        ]
+    },
+    {
+        "resim_adi": "070.jpg",
+        "icerik_ozeti": "Resim, su ile ilgili atasözlerini ve kültürel bilgileri içeren bir görsel materyaldir. Görselin alt kısmında çeşitli atasözleri ve bunların anlamları (veya bağlamları) metinlerle açıklanmıştır.",
+        "etiketler": [
+            "Su Kültürü",
+            "Atasözleri",
+            "Türk Kültürü",
+            "Edebiyat",
+            "Mitoloji/Folklor",
+            "Kültürel Bilgi",
+            "Doğa ve İnsan İlişkisi",
+            "Geleneksel Bilgelik",
+            "Türk Dili ve Edebiyatı"
+        ]
+    },
+    {
+        "resim_adi": "071.jpg",
+        "icerik_ozeti": "Bu görsel, Osmanlı İmparatorluğu dönemine ait mimari yapıları, sanat eserlerini, giyim tarzlarını ve kültürel unsurları içeren zengin bir derlemedir. Görsel, çeşitli Osmanlı yapılarının (cami, saray, köprüler vb.), mimari detayların, tarihi figürlerin ve dönemin yaşam tarzını yansıtan öğeleri bir araya getirmektedir.",
+        "etiketler": [
+            "Osmanlı Mimarisi",
+            "Osmanlı Kültürü",
+            "Tarih",
+            "Mimari Detaylar",
+            "Osmanlı Dönemi Sanatı",
+            "Mimari Yapılar",
+            "Saraylar",
+            "Cami",
+            "Köprüler",
+            "Kültürel Miras",
+            "Osmanlı Tarihi",
+            "Mimari Öğeler",
+            "Giyim Kültürü"
+        ]
+    },
+    {
+        "resim_adi": "072.jpg",
+        "icerik_ozeti": "Bu görsel, Nevruz bayramının geleneklerini, kültürel ritüellerini ve toplumsal yaşamı tasvir eden zengin bir illüstrasyondur. Resim, baharın başlangıcını, yeniden doğuşu ve coşkulu kutlamaları temalarını işlemektedir.",
+        "etiketler": [
+            "Nevruz",
+            "Yeniden Doğuş",
+            "Türk Kültürü",
+            "Kültürel Ritüeller",
+            "Dini ve Halk Kültürü",
+            "Gelenekler",
+            "Bayram Kutlamaları",
+            "Mitolojik Unsurlar",
+            "İllüstrasyon",
+            "Edebiyat ve Görsel Sanatlar",
+            "Kültürel Miras",
+            "Dini Bayramlar",
+            "Geleneksel Kıyafetler",
+            "Toplumsal Yaşam",
+            "Coşku ve Bereket"
+        ]
+    },
+    {
+        "resim_adi": "073.jpg",
+        "icerik_ozeti": "Görsel, geleneksel Türk sanatının ve yaşam tarzının zenginliğini yansıtan, tarihi ve kültürel unsurları içeren bir illüstrasyondur. Sahne, Osmanlı veya Anadolu kültürüne ait kıyafetler, mimari unsurlar (cami/kule), doğal çevre ve geleneksel yaşam biçimlerini betimlemektedir.",
+        "etiketler": [
+            "Türk kültürü",
+            "Osmanlı kültürü",
+            "Geleneksel sanat",
+            "Edebiyat ve görsel sanatlar",
+            "Anadolu kültürü",
+            "Kıyafetler (Osmanlı/Anadolu)",
+            "Mimari (Tarihi yapılar)",
+            "Müzik ve sanat (Enstrümanlar)",
+            "Doğa ve manzara",
+            "Geleneksel yaşam biçimi",
+            "Kültürel miras"
+        ]
+    },
+    {
+        "resim_adi": "074.jpg",
+        "icerik_ozeti": "Kars (Kafkas) çoban köpeğinin özellikleri, yetiştiriciliği ve eğitimi hakkında bilgiler sunan bir metin.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Hayvan Yetiştiriciliği",
+            "Çoban Köpekleri",
+            "Kars Köpeği",
+            "Köpek Irkları",
+            "Eğitim Süreci",
+            "Tarım ve Hayvancılık",
+            "Karakter Yapısı",
+            "Kontrol ve Alıştırma"
+        ]
+    },
+    {
+        "resim_adi": "075.jpg",
+        "icerik_ozeti": "Görsel, Anadolu kültüründe kahvenin sosyal ve kültürel önemini, kahve ritüellerini, kullanılan araçları ve bu deneyimin toplumsal bağlamını betimleyen zengin bir görsel materyaldir. Farklı kahve türleri, hazırlama yöntemleri ve bu süreçlerin yaşamdaki yeri vurgulanmaktadır.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Anadolu Kültürü",
+            "Kahve Kültürü",
+            "Kahve Ritüelleri",
+            "Geleneksel Hazırlıklar",
+            "Sosyal Yaşam",
+            "Mutfak Kültürü",
+            "Tarih ve Kültür",
+            "Anadolu Sanatları",
+            "Kahve Türleri",
+            "Misafirperverlik",
+            "Geleneksel El Sanatları",
+            "Kültürel Miras"
+        ]
+    },
+    {
+        "resim_adi": "076.jpg",
+        "icerik_ozeti": "Resim, misafirperverliğin ve misafirlere gösterilen saygının kültürel değerlerini, özellikle yemek ve ağırlama geleneği üzerinden anlatmaktadır. Farklı metinler ve görsellerle, misafirlerin kabul edilmesi, onurları ve onlara sunulan ikramların önemini vurgulamaktadır.",
+        "etiketler": [
+            "Misafirperverlik",
+            "Misafir",
+            "Ağırlama Geleneği",
+            "Türk Kültürü",
+            "Yemek Kültürü",
+            "Sosyal Etiketler",
+            "Misafir Ağırlama Kuralları",
+            "Kültürel Değerler",
+            "İkramlar",
+            "Misafirlik Ritüelleri"
+        ]
+    },
+    {
+        "resim_adi": "077.jpg",
+        "icerik_ozeti": "Bu görsel, İstanbul'un tarihi yarımadasını ve çevresini gösteren detaylı bir haritadır. Harita üzerinde Osmanlı İmparatorluğu dönemine ait çeşitli semtler, yapılar, su yolları ve coğrafi özellikler işaretlenmiştir.",
+        "etiketler": [
+            "İstanbul",
+            "Tarihi Yarımada",
+            "Osmanlı İmparatorluğu",
+            "Harita",
+            "Mimari",
+            "Şehir Planlaması",
+            "Tarih",
+            "Coğrafya",
+            "Semtler",
+            "Yapılar",
+            "Su Yolları",
+            "Tarihi",
+            "Kültür"
+        ]
+    },
+    {
+        "resim_adi": "078.jpg",
+        "icerik_ozeti": "Bu görsel, Türk dili, edebiyatı ve kültürü dersi bağlamında çeşitli Türk kültürü unsurlarını, geleneklerini, sanatlarını ve yaşam biçimlerini içeren zengin bir bilgi grafiğidir.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Kültürel Unsurlar",
+            "Gelenekler",
+            "Sanatlar",
+            "Bitkiler",
+            "Mevsimler",
+            "Doğa",
+            "Edebiyat",
+            "Folklor",
+            "Mutfak",
+            "El Sanatları",
+            "Sembolizm",
+            "İnançlar",
+            "Kültürel Miras",
+            "Geleneksel Yaşam",
+            "Doğal Kaynaklar"
+        ]
+    },
+    {
+        "resim_adi": "079.jpg",
+        "icerik_ozeti": "Bu görsel, Türk dili, edebiyatı ve kültürü dersleri bağlamında geleneksel Türk yaşam tarzını, kültürel öğeleri, tarım uygulamalarını, el sanatlarını ve geleneksel ürünleri tanıtan bir materyaldir.",
+        "etiketler": [
+            "Geleneksel Türk Yaşam Tarzı",
+            "Türk Kültürü Öğeleri",
+            "Tarım ve Hayvancılık",
+            "Geleneksel Ürünler",
+            "Çay Kültürü",
+            "El Sanatları",
+            "Geleneksel Giyim/Eşyalar",
+            "Mutfak Kültürü",
+            "Kültürel Miras"
+        ]
+    },
+    {
+        "resim_adi": "080.jpg",
+        "icerik_ozeti": "Bu görsel, Türk kültüründe nazar inancını ve bu inanca bağlı olarak yapılan koruma/tövbe ritüellerini anlatan geleneksel bir motif ve metin içerir.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Nazar İnancı",
+            "Korunma Ritüelleri",
+            "Mecazi Anlamlar",
+            "Geleneksel Motifler",
+            "İnanışlar",
+            "Sembolizm",
+            "Mitoloji (Kültürel Bağlamda)",
+            "Tarihsel Kültür"
+        ]
+    },
+    {
+        "resim_adi": "081.jpg",
+        "icerik_ozeti": "Bu görsel, Akbaş ve Karaman Çoban Köpeği türlerinin tanımlarını ve özelliklerini karşılaştırmalı olarak sunmaktadır.",
+        "etiketler": [
+            "Akbaş",
+            "Karaman Çoban Köpeği",
+            "Çoban Köpekleri",
+            "Türk Kültürü",
+            "Hayvancılık",
+            "Irk Tanımları"
+        ]
+    },
+    {
+        "resim_adi": "082.jpg",
+        "icerik_ozeti": "Bu görsel, Türk kültürüne ait geleneksel desenler, motifler ve sembollerle zenginleştirilmiş bir illüstrasyondur. Görselin ana teması 'Nazarlar ve Kültürümüz' başlığı altında çeşitli kültürel öğeleri ve yaşam biçimlerini temsil eden desenlerden oluşmaktadır.",
+        "etiketler": [
+            "Türk kültürü",
+            "geleneksel desenler",
+            "motifler",
+            "folklor",
+            "tarihsel sanat",
+            "desen sanatı",
+            "görsel sanatlar",
+            "sembolizm",
+            "mimari desenler",
+            "Türk sanatları",
+            "kabile kültürü",
+            "geleneksel giyim",
+            "motif analizi",
+            "folklorik öğeler"
+        ]
+    },
+    {
+        "resim_adi": "083.jpg",
+        "icerik_ozeti": "Resim, Burdur'un kültürel mirasını, tarihi yapılarını, geleneklerini, el sanatlarını, kıyafetleri ve yaşam tarzını görsel olarak sunan zengin bir kültürel haritadır. Bölgenin tarihsel derinliğini, geleneksel yaşam biçimini ve kültürel unsurlarını sergilemektedir.",
+        "etiketler": [
+            "Burdur Kültür Mirası",
+            "Türk Kültürü",
+            "Türk Edebiyatı",
+            "Türk Kültürü Tarihi",
+            "Geleneksel Yaşam Tarzı",
+            "Mimari",
+            "El Sanatları",
+            "Kıyafetler ve Giyim",
+            "Müzik ve Dans",
+            "Geleneksel Ürünler",
+            "Tarih ve Kültür",
+            "Coğrafi Kültür",
+            "Etnografya",
+            "Yerel Halk Kültürü"
+        ]
+    },
+    {
+        "resim_adi": "084.jpg",
+        "icerik_ozeti": "Bu resim, Amasya şehrinin tarihi ve kültürel yaşamını, mimarisini, kıyafetlerini, geleneklerini, ticaretini ve günlük yaşam pratiklerini detaylı bir şekilde tasvir eden zengin bir tarihi illüstrasyondur. Resim, bölgenin tarihsel derinliğini ve farklı etnik/kültürel unsurların bir arada yaşadığı çok kültürlü yapısını yansıtmaktadır.",
+        "etiketler": [
+            "Tarih",
+            "Amasya",
+            "Osmanlı Dönemi",
+            "Türk Kültürü",
+            "Tarihi İllüstrasyon",
+            "Mimari",
+            "Kıyafetler",
+            "Gelenekler",
+            "Ticaret Yolları",
+            "Etnik Çeşitlilik",
+            "Sultanlık Dönemi",
+            "Buranay Gölü",
+            "İpek Yolu Etkisi",
+            "Mimar Sinan Dönemi (Dolaylı)",
+            "Geleneksel Yaşam",
+            "Kültürel Miras"
+        ]
+    },
+    {
+        "resim_adi": "085.jpg",
+        "icerik_ozeti": "Resim, Türk toplumunun engelli ve muhtaç kişilere yönelik toplumsal eğilimleri ve ön yargıları ile ilgili çeşitli başlıkları ve kavramları görselleştiren bir infografiktir.",
+        "etiketler": [
+            "Türk Toplumunun Engelli ve Muhtaç Kişilere Yönelik Tutumu",
+            "Engellilik ve Ayrımcılık",
+            "Toplumsal Farkındalık",
+            "İnsan Hakları",
+            "Eşitlik ve Adalet",
+            "Sosyal Katılım",
+            "Farkındalık",
+            "Kabul",
+            "Yardımseverlik",
+            "Birliktelik",
+            "Empati",
+            "Değer Sistemi",
+            "Kurumsal Sorumluluk",
+            "Engellilik Modeli",
+            "Toplumsal Entegrasyon",
+            "Eşitlik ve Birlik",
+            "İstihdam",
+            "Sosyal Güvenlik",
+            "Farkındalık Oluşturma",
+            "Önyargılar",
+            "Kabul Etme",
+            "Yardım Etme",
+            "Birlikte Yaşama",
+            "Toplumsal Değişim",
+            "Haklar ve Yükümlülükler",
+            "Eğitim",
+            "Sosyal Katılımın Önemi",
+            "Engellilik Farkındalığı",
+            "Farklılıkları Kucaklama",
+            "Kabul Etme",
+            "Birlikte Yaşam",
+            "İnsan Hakları ve Temel Değerler",
+            "Toplumsal Entegrasyon İçin Birlikte!",
+            "Eşitlik, Adalet ve Barış",
+            "Sosyal Güvenlik Sistemleri",
+            "Engellilik Modeli Uygulamaları",
+            "Farklılıkların Kabulü",
+            "İstihdam Edilme",
+            "Sosyal Katılımın Temelleri"
+        ]
+    },
+    {
+        "resim_adi": "086.jpg",
+        "icerik_ozeti": "Resim, kış mevsimini ve geleneksel yaşamı betimleyen, sıcak ve kültürel öğelerle zenginleştirilmiş bir sahnedir. Manzara, karla kaplı dağlar, kışlık köyler ve geniş bir gökyüzünü içerir.",
+        "etiketler": [
+            "Kış",
+            "Türk Kültürü",
+            "Geleneksel Yaşam",
+            "Kışlık Köyler",
+            "Kar Manzarası",
+            "Kışa Özgü Figürler",
+            "Kışlık Kıyafetler (Bere/Şal)",
+            "Kış İnsanları",
+            "Hayvanlar (Eşek)",
+            "Geleneksel Sanat",
+            "Coğrafi Unsurlar",
+            "Mevsimsel Atmosfer"
+        ]
+    },
+    {
+        "resim_adi": "087.jpg",
+        "icerik_ozeti": "Bu görsel, Amasya Türklerinin kültürel mirasını, yaşam tarzını, geleneklerini ve oyunlarını betimleyen zengin bir illüstrasyondur. Görselde, tarihi Amasya bölgesinin mimarisi, doğal manzaraları (dağlar ve nehirler) ile birlikte, toplumsal yaşamı yansıtan çeşitli figürler ve geleneksel unsurlar sergilenmektedir.",
+        "etiketler": [
+            "Amasya Kültürü",
+            "Türk Kültürü",
+            "Kültür Mirası",
+            "Tarih",
+            "Mimari",
+            "Gelenekler",
+            "Oyunlar",
+            "Etnografik",
+            "Doğa Manzaraları",
+            "Toplumsal Yaşam",
+            "Geleneksel Kıyafetler",
+            "Mimar Sinan Dönemi (İçerik bağlamında)",
+            "Anadolu Kültürü"
+        ]
+    },
+    {
+        "resim_adi": "088.jpg",
+        "icerik_ozeti": "Resim, Anadolu'nun pastoral yaşamını, koyun ve kuzunun kültürel önemini ve bu hayvanlarla ilgili geleneksel türküleri konu alan zengin bir görsel materyaldir. Resmin alt yazısında, koyun ve kuzularla ilgili çeşitli atasözleri, öğütler ve türkü sözleri yer almaktadır.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Anadolu Kültürü",
+            "Pastoral Yaşam",
+            "Hayvancılık",
+            "Geleneksel Türküler",
+            "Atasözleri ve Öğütler",
+            "Koyun ve Kuzu",
+            "Anadolu Halk Kültürü",
+            "Eğitim Materyali",
+            "Mitoloji ve Folklor (Dolaylı)",
+            "Geleneksel Sanat"
+        ]
+    },
+    {
+        "resim_adi": "089.jpg",
+        "icerik_ozeti": "Resim, Ramazan ayının coşkusunu, geleneklerini ve kültürel etkinliklerini tasvir eden zengin bir görseldir. İftar sofraları, bayramlaşma atmosferi, geleneksel kıyafetler ve dini/kültürel unsurlar ön plandadır.",
+        "etiketler": [
+            "Ramazan Bayramı",
+            "İftar Sofrası",
+            "Gelenekler",
+            "Kültür",
+            "Dini Etkinlikler",
+            "Misafirperverlik",
+            "Tarihsel Kostümler",
+            "Maneviyat",
+            "Türk Kültürü",
+            "Bayram Coşkusu",
+            "İslam Kültürü",
+            "Geleneksel Yaşam"
+        ]
+    },
+    {
+        "resim_adi": "090.jpg",
+        "icerik_ozeti": "Bu görsel, Türk kültürüne ait gelenekler, değerler ve yaşam biçimlerini anlatan bir bilgi grafiğidir. İçerik, çeşitli kültürel unsurları (örneğin, Mani, gelenekler, davulcular, yaşam felsefeleri) sembollerle ve kısa açıklamalarla sunmaktadır.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Kültürel Miras",
+            "Gelenekler",
+            "Mani",
+            "Davulcular",
+            "Yaşam Biçimi",
+            "Değerler",
+            "Kültürel Unsurlar"
+        ]
+    },
+    {
+        "resim_adi": "091.jpg",
+        "icerik_ozeti": "Bu görsel, geleneksel Türk el sanatlarından biri olan Ebru sanatını ve bu sanatla ilişkilendirilen güzellikleri konu almaktadır. Görselde, Ebru tekniğiyle elde edilmiş çeşitli desenler, çiçekler ve motifler bulunmaktadır. Metinler, bu sanata dair kültürel ve estetik ifadeler içermektedir.",
+        "etiketler": [
+            "Ebru Sanatı",
+            "Türk El Sanatları",
+            "Geleneksel Sanatlar",
+            "Türk Kültürü",
+            "Dekorasyon",
+            "Motifler",
+            "Çiçek Desenleri",
+            "Sanat Tarihi",
+            "Güzellikler",
+            "El Sanatı"
+        ]
+    },
+    {
+        "resim_adi": "092.jpg",
+        "icerik_ozeti": "Görsel, geleneksel Türk motifleri ve halk edebiyatı temalarını içeren, zengin desenli bir illüstrasyondur. Resmin ana bölümünde, doğa, bitkiler, hayvanlar ve insan figürlerinin stilize edilmiş tasvirleri yer almaktadır. Alt kısımda ise, Arapça/Farsça etkili, şiirsel ve öğüt verici metinlerle süslenmiş bir bölüm bulunmaktadır.",
+        "etiketler": [
+            "Türk kültürü",
+            "halk edebiyatı",
+            "motifler",
+            "desenler",
+            "minyatür sanatı",
+            "geleneksel sanat",
+            "şiir",
+            "öğütler",
+            "doğa temaları",
+            "etnografik",
+            "görsel sanatlar"
+        ]
+    },
+    {
+        "resim_adi": "093.jpg",
+        "icerik_ozeti": "Resim, Türk halk kültürüne ait bilmecelerin (bilmeceler) bir derlemesini sunmaktadır. Bu bilmeceler genellikle atasözleri, halk hikayeleri veya kültürel öğeleri içeren, didaktik ve eğlenceli anlatımlardır. Resmin alt kısmında, farklı başlıklar altında çeşitli bilmeceler yer almaktadır.",
+        "etiketler": [
+            "Türk Halk Kültürü",
+            "Halk Bilmeceleri",
+            "Atasözleri",
+            "Kültürel Miras",
+            "Edebiyat",
+            "Geleneksel Anlatım",
+            "Mecazlar ve Deyimler",
+            "Türk Edebiyatı"
+        ]
+    },
+    {
+        "resim_adi": "094.jpg",
+        "icerik_ozeti": "Geleneksel Türk tiyatrosu ve modern stand-up gösterilerinin karşılaştırmalı bir sunumunu yapan görsel.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Tiyatro Tarihi",
+            "Geleneksel Tiyatro",
+            "Modern Tiyatro",
+            "Stand-up Gösterisi",
+            "Halk Eğlencesi",
+            "Eğlence Türleri",
+            "Kültürel Karşılaştırma",
+            "Tarih ve Sanat",
+            "Geleneksel Dans/Kostüm",
+            "Modern İfade Biçimleri",
+            "İletişim Sanatları"
+        ]
+    },
+    {
+        "resim_adi": "095.jpg",
+        "icerik_ozeti": "Bu görsel, evlerde hayvanların (köpeklerin) yaşam koşulları ve bu durumun çevre ile insan sağlığı üzerindeki etkileri hakkında bilgi veren bir materyaldir.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Hayvan Refahı",
+            "Çevre Etkileşimi",
+            "Evcil Hayvanlar",
+            "Sorumluluk",
+            "Ekolojik Etki",
+            "Yaşam Koşulları",
+            "Toplumsal Sorumluluk"
+        ]
+    },
+    {
+        "resim_adi": "096.jpg",
+        "icerik_ozeti": "Resim, Türk kültürüne ait çeşitli gelenekleri, yaşam biçimlerini, kıyafetleri, yemekleri, sanatları ve mitolojik unsurları içeren zengin bir görsel materyaldir. Farklı bölümler, halk inanışlarını, ev yaşamını, giyim tarzlarını, festivalleri ve kültürel pratikleri detaylandırmaktadır.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Gelenekler",
+            "Halk İnançları",
+            "Kültürel Unsurlar",
+            "Giyim Kuşam",
+            "Yemek Kültürü",
+            "Sanat ve El Sanatları",
+            "Mitoloji",
+            "Ev Yaşamı",
+            "Festivaller",
+            "Türk Halk Kültürü"
+        ]
+    },
+    {
+        "resim_adi": "097.jpg",
+        "icerik_ozeti": "Resim, Osmanlı mimarisine ait kapıların ve kapıların etrafındaki detayları ile birlikte, bu kapılar aracılığıyla yaşamın ve günlük deneyimlerin nasıl şekillendiğini anlatan bir görseldir. Kapıların farklı türleri, süslemeleri, ahşap işçilikleri ve kapılarda yer alan çeşitli figürler/sahne tasvirleri görülmektedir.",
+        "etiketler": [
+            "Osmanlı Mimarisi",
+            "Kapılar",
+            "Mimari Detaylar",
+            "Geleneksel Türk Sanatı",
+            "Osmanlı Kültürü",
+            "Ev İçi Mekanlar",
+            "Dekorasyon",
+            "Ahşap İşçiliği",
+            "Tarihsel Mimari",
+            "Türk Edebiyatı ve Kültürü Bağlamı (Mimari Sanat)",
+            "Geleneksel Yaşam Biçimi"
+        ]
+    },
+    {
+        "resim_adi": "098.jpg",
+        "icerik_ozeti": "Geleneksel Ahşap Oyuncak Zanaatı ve Oyunun Doğası Üzerine Bir İnceleme konulu bir görseldir. Görselde ahşaptan yapılmış bir kuş figürü ve yanında bir ahşap oyuncak bulunmaktadır.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Geleneksel Zanaat",
+            "Ahşap Oyuncaklar",
+            "Oyun Kültürü",
+            "Maddi Kültür",
+            "Eğitim Materyali",
+            "Kültürel Miras",
+            "El Sanatları",
+            "Çocuk Eğitimi"
+        ]
+    },
+    {
+        "resim_adi": "099.jpg",
+        "icerik_ozeti": "Resim, Türk milletinin tarihi, kültürel değerleri, mücadeleleri ve güncel duruşları üzerine odaklanan bir görseldir. Metinler, Türklerin yaşadığı zorluklar, bağımsızlık mücadelesi, vatan sevgisi, onur ve egemenlik gibi temaları işlemektedir.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Tarih",
+            "Milli Mücadele",
+            "Vatanseverlik",
+            "Bağımsızlık",
+            "Onur",
+            "Egemenlik",
+            "Kültürel Değerler",
+            "Millet",
+            "Savaş ve Direniş",
+            "Devletçilik",
+            "Halk",
+            "Mücadeleci Ruh",
+            "Atatürk",
+            "Vatan Sevgisi",
+            "Gönül",
+            "Kültürel Miras"
+        ]
+    },
+    {
+        "resim_adi": "100.jpg",
+        "icerik_ozeti": "Resim, Türk kahvesi geleneği, tarihi, kültürel önemi ve bu kültürle ilişkili gelenekleri, ritüelleri ve yaşam biçimlerini betimleyen zengin bir görsel materyaldir. Kahvenin sadece bir içecek değil, aynı zamanda sosyal etkileşimlerin, misafirperverliğin ve kültürel mirasın bir parçası olarak ele alındığını göstermektedir.",
+        "etiketler": [
+            "Türk Kahvesi",
+            "Kahve Kültürü",
+            "Türk Kültürü",
+            "Gelenekler",
+            "Kültürel Miras",
+            "Sosyal Yaşam",
+            "Misafirperverlik",
+            "Tarih",
+            "Geleneğin İçecekleri",
+            "Kahve Ritüelleri",
+            "Kahve Kültürü Tarihi",
+            "Kahve Edebiyatı"
+        ]
+    },
+    {
+        "resim_adi": "101.jpg",
+        "icerik_ozeti": "Bu görsel, Türk kültürünün çeşitli yönlerini, geleneklerini, yaşam biçimlerini, sanatlarını ve tarihi unsurlarını betimleyen zengin bir kültürel materyaldir. Resimler ve metinler aracılığıyla Türklerin yaşam tarzı, inançları, el sanatları, kıyafetleri, yemekleri, mitolojileri ve geleneksel yaşam pratikleri sunulmaktadır.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Türk Gelenekleri",
+            "Tarih",
+            "Miras",
+            "Sanat",
+            "El Sanatları",
+            "Kültürel Miras",
+            "Geleneksel Yaşam",
+            "Kıyafetler",
+            "Ev Dekorasyonu",
+            "Yemek Kültürü",
+            "Mitoloji",
+            "Dini Uygulamalar",
+            "El İşi",
+            "Tarihsel Figürler",
+            "Geleneksel Motifler"
+        ]
+    },
+    {
+        "resim_adi": "102.jpg",
+        "icerik_ozeti": "Resim, Türkiye Cumhuriyeti'nin en önemli bayramlarından biri olan 23 Nisan Ulusal Egemenlik ve Çocuk Bayramı'nı kutlamaktadır. Resimde çocuklar, bayraklar, tarihi figürler ve milli değerleri temsil eden unsurlarla birlikte mutlu bir atmosfer sergilemektedir.",
+        "etiketler": [
+            "23 Nisan",
+            "Ulusal Egemenlik ve Çocuk Bayramı",
+            "Türk Kültürü",
+            "Milli Bayramlar",
+            "Çocuk Bayramı",
+            "Türkiye Cumhuriyeti",
+            "Bayrak",
+            "Milli Değerler",
+            "Tarih",
+            "Kültür",
+            "Eğitim",
+            "Milli Mücadele",
+            "Türk Milleti"
+        ]
+    },
+    {
+        "resim_adi": "103.jpg",
+        "icerik_ozeti": "Kanyon oluşumu, aşamaları ve türleri hakkında bilgi veren bir eğitim materyalidir.",
+        "etiketler": [
+            "kanyon",
+            "kanyon oluşumu",
+            "kanyon aşamaları",
+            "kanyon türleri",
+            "akarsu aşındırması",
+            "derinleşme",
+            "yarımlama",
+            "sert kaya",
+            "yumuşak kaya",
+            "karstik kanyonlar",
+            "sualtı kanyonlar"
+        ]
+    },
+    {
+        "resim_adi": "104.jpg",
+        "icerik_ozeti": "Bu görsel, Ankara ve çevresinin yöresel yemeklerini, tatlılarını, içeceklerini ve kültürel lezzetlerini sergileyen zengin bir gastronomi temalı materyaldir.",
+        "etiketler": [
+            "Türk Mutfağı",
+            "Ankara Yöresel Yemekleri",
+            "Yemek Kültürü",
+            "Geleneksel Lezzetler",
+            "Tatlılar",
+            "İçecekler",
+            "Kültürel Miras",
+            "Gastronomi",
+            "Türk Kültürü",
+            "Mutfak Sanatları"
+        ]
+    },
+    {
+        "resim_adi": "105.jpg",
+        "icerik_ozeti": "Bu görsel, Türk kültürünün tarihi, sanatı, el sanatları, mimarisi, gelenekleri ve teknolojik gelişmeleri kapsayan geniş bir konuyu ele almaktadır. Görselde çeşitli kültürel öğeler, tarihi figürler, el sanatları ürünleri (örneğin halılar, takılar), mimari örnekler ve askeri/teknolojik temalar bir arada sunulmuştur.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Tarih",
+            "Sanat Tarihi",
+            "El Sanatları",
+            "Mimari",
+            "Gelenekler",
+            "Kültürel Miras",
+            "Haftalar (Örn: Yılın Haftası)",
+            "Teknoloji ve Savunma Sanayii",
+            "Tarihi Figürler",
+            "El İşi Ürünleri",
+            "Milli Kültür"
+        ]
+    },
+    {
+        "resim_adi": "106.jpg",
+        "icerik_ozeti": "Bu görsel, Konya'nın tarihi, kültürel ve coğrafi unsurlarını, mimarisini, geleneklerini ve mutfak kültürünü tanıtan zengin bir derleme materyalidir. Görsel, şehrin tarihi yapılarını, önemli mekanlarını ve yerel yaşam tarzını sergilemektedir.",
+        "etiketler": [
+            "Konya",
+            "Türkiye",
+            "Tarih",
+            "Mimari",
+            "Kültür",
+            "Mutfak Kültürü",
+            "Tarihi Yapılar",
+            "Gelenekler",
+            "Etnografya",
+            "Konya Mutfakları",
+            "Yemekler",
+            "Tarihsel Bağlam"
+        ]
+    },
+    {
+        "resim_adi": "107.jpg",
+        "icerik_ozeti": "Resim, hayatın eşiğinde kapıların kapanıp açılmasını ve bu durumun yaşamdaki dönüşümleri temsil eden kültürel ve felsefi mesajları içerir. Farklı kapıların (ev, cennet, cehennem, dünya) açılıp kapanması, insanın kaderi, yaşam döngüsü ve manevi yolculuğu üzerine yorumlar sunar.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Felsefe",
+            "Mitoloji",
+            "Dini İnançlar",
+            "Evrensel Semboller",
+            "Kader ve Kadercilik",
+            "Yaşam Döngüsü",
+            "Kapılar Metaforu",
+            "Ahlak ve Etik",
+            "Geleneksel Sanat",
+            "Mimarî Sembolizm"
+        ]
+    },
+    {
+        "resim_adi": "108.jpg",
+        "icerik_ozeti": "Resim, Türk kültüründeki geleneksel yaşam biçimlerini, sosyal yapıları, kıyafetleri ve oyunları tasvir eden zengin bir görsel materyaldir. Farklı kültürel unsurları ve pratikleri bir araya getirerek Türk kültürünün mirasını sergilemektedir.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Tarih",
+            "Gelenekler",
+            "Maniler",
+            "Güres",
+            "Oyunlar",
+            "Sosyal Yaşam",
+            "Kültürel Miras",
+            "Geleneksel Kıyafetler",
+            "Manga",
+            "Davul ve Türkü",
+            "Bilmeceler",
+            "Topluluk",
+            "Geleneksel Sanatlar"
+        ]
+    },
+    {
+        "resim_adi": "109.jpg",
+        "icerik_ozeti": "Resim, bir apartman bloğunun dış cephesini ve sokak yaşamını tasvir eden bir illüstrasyondur. Yaşam alanlarının, sosyal etkileşimin ve doğayla uyumun önemi vurgulanmaktadır.",
+        "etiketler": [
+            "Şehir Yaşamı",
+            "Sokak Kültürü",
+            "Mimari ve Mekan",
+            "Sosyal Yaşam",
+            "Doğal Uyum",
+            "Çevre Bilinci",
+            "Yaşam Kalitesi",
+            "Apartman Yaşamı",
+            "Topluluk",
+            "Sürdürülebilirlik",
+            "Huzur ve Aidyiyet",
+            "Ekolojik Farkındalık",
+            "Trafiksiz Yaşam",
+            "İnsan İlişkileri"
+        ]
+    },
+    {
+        "resim_adi": "110.jpg",
+        "icerik_ozeti": "Bu görsel, Türk sanatının renkleri ve estetiği üzerine odaklanan bir sanat eseridir. Ebrü ve Türk Kâğidi süsleme sanatı gibi geleneksel Türk sanatlarına atıfta bulunmaktadır.",
+        "etiketler": [
+            "Türk Sanatı",
+            "Ebrü",
+            "Türk Kâğidi Süsleme Sanatı",
+            "Renkler",
+            "Geleneksel Sanatlar",
+            "Sanat Tarihi",
+            "Dekorasyon",
+            "Desen",
+            "Estetik"
+        ]
+    },
+    {
+        "resim_adi": "111.jpg",
+        "icerik_ozeti": "Bu görsel, Türk kültürüne ait çeşitli sembolleri, gelenekleri, sanatları, mimarileri ve yaşam biçimlerini bir araya getiren zengin bir kültürel materyaldir. Görsel, tarihi ve kültürel öğeleri semboller, motifler ve desenler aracılığıyla sunarak Türk kimliğinin farklı yönlerini ifade etmektedir.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Kültürel Semboller",
+            "Gelenekler",
+            "Motifler",
+            "Mimari Detaylar",
+            "Sembolizm",
+            "Tarih",
+            "Sanat",
+            "Desenler",
+            "Kültürel Miras",
+            "İşlev ve Kültür",
+            "Mimariler",
+            "Semboller ve Anlamlar",
+            "Geleneksel Motifler",
+            "Türk Sanatı",
+            "Mimari Öğeler",
+            "Dini ve Manevi Unsurlar",
+            "Kültürel İfadeler"
+        ]
+    },
+    {
+        "resim_adi": "112.jpg",
+        "icerik_ozeti": "Bu görsel, Antalya bölgesinin kültürel ve doğal mirasını, tarihi yerlerini, geleneklerini, el sanatlarını, mutfaklarını ve doğal güzelliklerini sergileyen geniş bir koleksiyonu içermektedir. Görsel, bölgenin zengin tarihini, kültürel çeşitliliğini ve doğal ortamını vurgulamaktadır.",
+        "etiketler": [
+            "Antalya Kültür Mirası",
+            "Antalya Doğa Mirası",
+            "Tarihi Yerler",
+            "Kültür ve Gelenekler",
+            "El Sanatları",
+            "Mutfak Kültürü",
+            "Antik Kentler",
+            "Antalya Pazarları",
+            "Geleneksel Yaşam",
+            "Doğal Güzellikler",
+            "Kültürel Miras"
+        ]
+    },
+    {
+        "resim_adi": "113.jpg",
+        "icerik_ozeti": "Bu görsel, Türkiye'nin çeşitli bölgelerinden, tarihi yapılardan, kültürel unsurlardan, geleneksel yaşam tarzlarından ve halk oyunlarından oluşan zengin bir koleksiyonu sunmaktadır. Görsel, Türk kültürünün geniş ve çeşitli yönlerini, mimarisini, el sanatlarını, kıyafetleri, müzikleri ve sosyal yaşamı temsil eden birçok farklı sahneyi bir araya getirmektedir.",
+        "etiketler": [
+            "Türkiye Kültürü",
+            "Türk Tarihi ve Medeniyeti",
+            "Mimari",
+            "Halk Oyunları",
+            "El Sanatları",
+            "Geleneksel Yaşam Tarzı",
+            "Kültürel Miras",
+            "Tarih",
+            "Bölgesel Kültürler",
+            "Müzik ve Dans",
+            "Eğitim Materyali",
+            "Türk Halkları"
+        ]
+    },
+    {
+        "resim_adi": "114.jpg",
+        "icerik_ozeti": "Resim, Türkiye'nin spor tarihi, başarıları, sporcular ve takımlar ile ilgili çeşitli istatistikleri, ödülleri ve bilgileri içeren bir infografiktir.",
+        "etiketler": [
+            "Spor Tarihi",
+            "Türkiye Sporları",
+            "Spor Başarıları",
+            "Sporcular",
+            "Takımlar",
+            "Ödüller",
+            "İstatistikler",
+            "Spor Kültürü",
+            "Spor Bilgileri"
+        ]
+    },
+    {
+        "resim_adi": "115.jpg",
+        "icerik_ozeti": "Görsel, Anadolu kültürüne ait geleneksel motifler ve yazılarla süslenmiş bir minyatür veya el yazması tarzında bir sanat eseridir. Metinler, 'Anadolu'nun Ebedi Sesleri: Ninniler ve Türküler' başlığı altında, çeşitli bölümler halinde kültürel unsurları, belki de halk ezgilerini, şarkıları veya geleneksel anlatıları temsil eden Arapça/Osmanca ve Türkçe kelimelerle zenginleştirilmiştir. Görselin alt kısmı, desenli çerçeveler ve figürlerle süslenmiştir.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Anadolu Kültürü",
+            "Ninniler",
+            "Türküler",
+            "Geleneksel Sanat",
+            "Minyatür Sanatı",
+            "Osmanlı Kültürü",
+            "Halk Edebiyatı",
+            "Motifler",
+            "El Yazması Estetiği",
+            "Kültürel Miras"
+        ]
+    },
+    {
+        "resim_adi": "116.jpg",
+        "icerik_ozeti": "Bu görsel, Erzurum ve çevresinin kültürel unsurlarını, geleneklerini, yaşam biçimlerini ve halk arasındaki sözleri içeren zengin bir kültürel materyaldir.",
+        "etiketler": [
+            "Erzurum Kültürü",
+            "Türk Kültürü",
+            "Gelenekler",
+            "Halk Sözleri",
+            "Atasözleri ve Deyimler",
+            "Kültürel Miras",
+            "Giyim ve Hareket",
+            "Yiyecekler ve İçecekler",
+            "Evler ve Ünlemler",
+            "Erzurum Halkı",
+            "Geleneksel Yaşam",
+            "Maddi Kültür"
+        ]
+    },
+    {
+        "resim_adi": "117.jpg",
+        "icerik_ozeti": "Geleneksel Türk tatları, el sanatları ve kültürel motifleri içeren zengin bir görseldir. Görselde çeşitli geleneksel yiyecekler (tarçınlı helvası, şerbetli tatlar, üzüm, meyveler) ve tarihi/kültürel öğeler (eski fabrikalar, motifler) bulunmaktadır.",
+        "etiketler": [
+            "Türk Mutfağı",
+            "Geleneksel Tatlar",
+            "El Sanatları",
+            "Kültür",
+            "Meyve ve Sebzeler",
+            "Tarih",
+            "Geleneksel Motifler",
+            "Yiyecekler",
+            "Kültürel Miras"
+        ]
+    },
+    {
+        "resim_adi": "118.jpg",
+        "icerik_ozeti": "Bu görsel, Osmanlı İmparatorluğu döneminden ve sonrasına ait tarihi, kültürel ve sosyal yaşamı betimleyen çeşitli sahneleri bir araya getiren zengin bir derleme materyalidir.",
+        "etiketler": [
+            "Osmanlı Tarihi",
+            "Türk Kültürü",
+            "Tarih",
+            "İstنبul",
+            "Cumhuriyet Dönemi",
+            "Kültürel Miras",
+            "Gelenekler",
+            "Toplumsal Yaşam",
+            "Mimari",
+            "Eğitim ve Sanat",
+            "Tarihsel Figürler",
+            "Miras"
+        ]
+    },
+    {
+        "resim_adi": "119.jpg",
+        "icerik_ozeti": "Görsel, Türk kültürünün zenginliğini ve geleneklerini tasvir eden, tarihi ve kültürel öğelerle dolu bir illüstrasyondur. Resmin ana teması, Anadolu'nun kültürel mirasını, yaşam tarzını ve geleneklerini yansıtmaktadır.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Anadolu Kültürü",
+            "Gelenekler",
+            "Kültürel Miras",
+            "Etnografik",
+            "Giyim Kuşam",
+            "Müzik ve Dans",
+            "Tarihsel Figürler",
+            "Baston Kültürü",
+            "Anadolu Yaşamı",
+            "Geleneksel Sanatlar",
+            "Kültürel İllüstrasyon"
+        ]
+    },
+    {
+        "resim_adi": "120.jpg",
+        "icerik_ozeti": "Bu görsel, Türk kültürünün çeşitli yönlerini, tarihi unsurlarını, yaşam tarzını, gelenekleri ve mirasını betimleyen zengin bir illüstrasyondur. Görsel, geleneksel Türk yaşamının farklı boyutlarını; tarım, el sanatları, kıyafetler, mimari, sosyal ilişkiler ve kültürel değerler üzerinden sunmaktadır.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Tarih ve Miras",
+            "Gelenekler",
+            "Yaşam Tarzı",
+            "El Sanatları",
+            "Kıyafetler",
+            "Mimari",
+            "Sosyal Yapı",
+            "İdari Yapı (Hâkimiyet)",
+            "Miras",
+            "Geleneksel Yaşam",
+            "Türk Bayrağı",
+            "Kültürel Değerler"
+        ]
+    },
+    {
+        "resim_adi": "121.jpg",
+        "icerik_ozeti": "Resim, Karadeniz bölgesinin tarihi su değirmenlerini ve bu bölgenin kültürel/tarihsel unsurlarını betimleyen bir harita veya illüstrasyondur. Bölgede yer alan tarihi yapıları, coğrafi özellikleri ve belki de o döneme ait yaşam biçimlerini yansıtmaktadır.",
+        "etiketler": [
+            "Tarih",
+            "Coğrafya",
+            "Karadeniz Bölgesi",
+            "Su Değirmenleri",
+            "Tarihi Yapılar",
+            "Türk Kültürü",
+            "Ege ve Karadeniz Kültürleri",
+            "Yerel Tarih",
+            "Mimari",
+            "Kültürel Miras"
+        ]
+    },
+    {
+        "resim_adi": "122.jpg",
+        "icerik_ozeti": "Bu görsel, İstanbul'un tarihi ve kültürel zenginliğini, semtlerin ve bölgelerin renkli haritası ile birlikte sunan bir coğrafi/kültürel haritadır. Harita üzerinde farklı semtler (Sultanahmet, Tarih, Fatih, Beyoğlu vb.) ve bu semtlerin belirgin kültürel veya tarihi unsurları gösterilmektedir. Ayrıca, İstanbul'un çeşitli bölgelerinin isimleri, simgelerle ve renklerle işaretlenmiştir.",
+        "etiketler": [
+            "İstanbul",
+            "Tarih",
+            "Kültür",
+            "Semtler",
+            "Coğrafya",
+            "Mimari",
+            "Tarihi Bölgeler",
+            "İstanbul Kültürü",
+            "Harita",
+            "Görsel Anlatım",
+            "Türk Kültürü"
+        ]
+    },
+    {
+        "resim_adi": "123.jpg",
+        "icerik_ozeti": "Resim, seramik, çini, malzeme ve üretim süreçlerini gösteren bir görseldir. Çeşitli el sanatları, mimari ve dekoratif öğelerle ilgili bilgileri içermektedir.",
+        "etiketler": [
+            "Çini ve Seramik Üretimi",
+            "Malzemeler (Kil, Kum, Mineraller)",
+            "Fırınlama Sıcaklıkları",
+            "Dekoratif Öğeler",
+            "El Sanatları",
+            "Mimari Uygulamalar",
+            "Seramik ve Çini Türleri",
+            "Malzeme Bilgisi"
+        ]
+    },
+    {
+        "resim_adi": "124.jpg",
+        "icerik_ozeti": "Resim, Muğla'nın 'Kuzlu Kapı' olarak adlandırılan bir kapıyı ve bu kapının kültürel anlamlarını, mimarisini ve sosyal bağlamını açıklamaktadır. Metin, kapının muğlak, tevazu ve mahremiyet gibi kavramları temsil ettiğini vurgulamakta ve kapının farklı isimlerini (örneğin, 'Eşsiz Tekmaklar', 'Ağirlik Sistemi') ele almaktadır.",
+        "etiketler": [
+            "Muğla Kültürü",
+            "Mimari",
+            "Kapı Sembolizmi",
+            "Türk Edebiyatı ve Kültürü",
+            "Muğla Tarihi",
+            "Geleneksel Mimari",
+            "Kültürel Anlamlar",
+            "İç Mekan Tasarımı",
+            "Mimari Detaylar",
+            "Kültürel Miras"
+        ]
+    },
+    {
+        "resim_adi": "125.jpg",
+        "icerik_ozeti": "Resim, Türk kültüründeki atasözleri, deyimler ve halk bilgeliklerini görselleştiren zengin bir illüstrasyondur. Resimde çeşitli günlük yaşam olayları, hayvanlar, insanlar ve kültürel pratikler betimlenmiştir.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Atasözleri",
+            "Deyimler",
+            "Halk Bilgeliği",
+            "Geleneksel Sanat",
+            "Halk Hikayeleri",
+            "Kültürel Semboller",
+            "Geleneksel İllüstrasyon",
+            "Türk Halkı",
+            "Yaşam Tarzı"
+        ]
+    },
+    {
+        "resim_adi": "126.jpg",
+        "icerik_ozeti": "Resim, Türk kültüründe taşın ve yolculuğun önemini anlatan hikayeler ve sembollerle dolu bir görseldir. Farklı yaşam biçimlerini, zorlukları ve bu zorluklara karşı gösterilen direnci anlatmaktadır.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Tarih",
+            "Mitoloji",
+            "Hikaye Anlatımı",
+            "Sembolizm",
+            "Taşlar ve Yolculuk",
+            "Kültürel Miras",
+            "İnsan ve Doğa İlişkisi",
+            "Efsaneler",
+            "Geleneksel Sanat"
+        ]
+    },
+    {
+        "resim_adi": "127.jpg",
+        "icerik_ozeti": "Bu görsel, Anadolu ve Türk kültürüne ait çeşitli el sanatları, seramikler, mimari unsurlar, tarihi objeler ve kültürel öğeleri bir araya getiren zengin bir koleksiyon sunmaktadır.",
+        "etiketler": [
+            "Anadolu Kültürü",
+            "Türk Kültürü",
+            "El Sanatları",
+            "Seramikler",
+            "Çömlekçilik",
+            "Müzeler",
+            "Tarih",
+            "Etnografya",
+            "Anadolu Medeniyetleri",
+            "Geleneksel Sanatlar",
+            "Kültürel Miras"
+        ]
+    },
+    {
+        "resim_adi": "128.jpg",
+        "icerik_ozeti": "Türkiye'nin başkenti Ankara'nın tarihi ve mimari açıdan zengin bir manzarasını gösteren detaylı bir illüstrasyon. Resimde, tarihi yapılar, Osmanlı mimarisine ait kubbeler, surlar, pazar yerleri ve doğal çevre (dağlar, nehirler) bir araya getirilmiştir.",
+        "etiketler": [
+            "Ankara",
+            "Türkiye",
+            "Osmanlı Mimarisi",
+            "Tarihi Manzara",
+            "Mimari",
+            "Kültür Mirası",
+            "Tarih",
+            "Tarihi Yapılar",
+            "Manzara",
+            "Anadolu Kültürü",
+            "Osmanlı İmparatorluğu",
+            "Mimari Detaylar",
+            "Tarihi Mekanlar"
+        ]
+    },
+    {
+        "resim_adi": "129.jpg",
+        "icerik_ozeti": "Resim, Türk mutfağının ve yemek kültürünün önemini vurgulayan geleneksel bir görseldir. Ana tema, çorbanın hayatımızdaki yeri ve kültürel önemi üzerine odaklanmaktadır.",
+        "etiketler": [
+            "Türk Mutfağı",
+            "Çorba Kültürü",
+            "Yemek Kültürü",
+            "Geleneksel Yemekler",
+            "Mutfak Sanatı",
+            "Kültürel Miras",
+            "Çorba Türleri",
+            "Yemek Ritüelleri",
+            "Gastronomi"
+        ]
+    },
+    {
+        "resim_adi": "130.jpg",
+        "icerik_ozeti": "Bu görsel, Anadolu'daki farklı bölgelere ait geleneksel Türk ninni (uyku şarkıları) sözlerini ve ilgili kültürel bağlamları içeren bir derlemedir. Metinler, bölgeye özgü hikayeler, dilekler ve uyku çağrışımları içerir.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Anadolu Kültürü",
+            "Edebiyat",
+            "Müzik/Şarkı (Ninniler)",
+            "Geleneksel Halk Edebiyatı",
+            "Bölgesel Kültürler",
+            "Sözlü Kültür",
+            "Türk Edebiyatı",
+            "Mitoloji ve Hikayeler",
+            "Kültürel Miras"
+        ]
+    },
+    {
+        "resim_adi": "131.jpg",
+        "icerik_ozeti": "Resim, Türkiye Cumhuriyeti'nin kuruluşunun yıl dönümü olan 23 Nisan Ulusal Egemenlik ve Çocuk Bayramı'nı kutlayan neşeli bir afiş veya görseldir. Görselde çocuklar, bayraklar, çiçekler ve çeşitli sevinç ifadeleriyle birlikte bu özel günün coşkusunu yansıtmaktadır.",
+        "etiketler": [
+            "23 Nisan",
+            "Ulusal Egemenlik ve Çocuk Bayramı",
+            "Türk Kültürü",
+            "Bayramlar",
+            "Çocuk Bayramı",
+            "Türkiye Cumhuriyeti",
+            "Milli Bayramlar",
+            "Coşku",
+            "Bayrak",
+            "Neşe",
+            "Kardeşlik",
+            "Türk Kültürü Eğitimi"
+        ]
+    },
+    {
+        "resim_adi": "132.jpg",
+        "icerik_ozeti": "Kış temalı, Erzurum bölgesini çağrıştıran bir masal veya hikaye görselidir. Karla kaplı, ahşap evler ve dağ manzaraları ön plandadır. Figürler kış kıyafetleri giymiş olup neşeli bir atmosfer sergilemektedir.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Erzurum",
+            "Kış",
+            "Doğu Anadolu Bölgesi",
+            "Masal",
+            "Geleneksel Mimari",
+            "Kış Oyunları",
+            "Kültürel Miras",
+            "Coğrafya",
+            "Dini ve Kültürel Yaşam"
+        ]
+    },
+    {
+        "resim_adi": "133.jpg",
+        "icerik_ozeti": "Erzurum ve çevresinin kış temalı, kültürel ve coğrafi unsurları içeren bir illüstrasyon.",
+        "etiketler": [
+            "Erzurum",
+            "Kış Tatili",
+            "Türk Kültürü",
+            "Coğrafya",
+            "Kültürel Miras",
+            "Gelenekler",
+            "Doğa Manzarası",
+            "Eğlence",
+            "Tarih",
+            "Yerel Yaşam"
+        ]
+    },
+    {
+        "resim_adi": "134.jpg",
+        "icerik_ozeti": "Resim, geleneksel Türk motifleri, desenleri ve el yazısıyla yazılmış şiirlerden oluşan bir kültürel materyaldir. İçerik, halk edebiyatından ve geleneksel sanat formlarından etkilenmiştir.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Geleneksel Desenler",
+            "Halk Edebiyatı",
+            "Şiirler",
+            "Motifler",
+            "El Yazısı Sanatı",
+            "Türk Halk Sanatları",
+            "Kültürel Miras"
+        ]
+    },
+    {
+        "resim_adi": "135.jpg",
+        "icerik_ozeti": "Bu görsel, Uygur Türkçesinden deyimleri ve atasözlerini içeren kültürel bir materyaldir. Üç ana bölümden oluşmaktadır: 1. Hayal kırıklığının resmi, 2. Huzura kavuşmanın sesi ve 3. Gerçek yeteneğin meydana.",
+        "etiketler": [
+            "Uygur Türkçesi",
+            "Deyimleri",
+            "Atasözleri",
+            "Türk Kültürü",
+            "Edebiyat",
+            "Kültürel Materyal",
+            "Geleneksel Bilgi",
+            "Meydan Okumaları",
+            "Folklor"
+        ]
+    },
+    {
+        "resim_adi": "136.jpg",
+        "icerik_ozeti": "Bu görsel, çeşitli köpek ırklarını ve onların yaşam tarzları ile ilgili metinleri içermektedir.",
+        "etiketler": [
+            "köpek ırkları",
+            "köpek yetiştiriciliği",
+            "köpek ırklarının özellikleri",
+            "hayvan kültürü",
+            "Türk kültürü",
+            "tarım",
+            "hayvancılık",
+            "köpek ırkı bilgileri"
+        ]
+    },
+    {
+        "resim_adi": "137.jpg",
+        "icerik_ozeti": "Bu görsel, ebru sanatının çeşitli tekniklerini ve desenlerini sergilemektedir. Farklı ebru türleri ve bu türlerin tanımları ile birlikte gösterilmiştir.",
+        "etiketler": [
+            "Ebru Sanatı",
+            "Ebru Teknikleri",
+            "Ebru Desenleri",
+            "Kağıt Ebru",
+            "Kumlu Ebru",
+            "Yazılı Ebru",
+            "Hafif Ebru",
+            "Kulmu-Kilçıklı Ebru",
+            "Dalgalı Ebru",
+            "Modern Ebru",
+            "Obje Ebru"
+        ]
+    },
+    {
+        "resim_adi": "138.jpg",
+        "icerik_ozeti": "Bu görsel, Anadolu mutfağının zenginliğini ve çeşitliliğini, özellikle de lezzetlerini vurgulayan bir infografiktir. Bölgesel ürünler, baharatlar, sebzeler ve yemeklerle ilgili kültürel bilgileri sunmaktadır.",
+        "etiketler": [
+            "Anadolu Mutfağı",
+            "Lezzetler",
+            "Bölgesel Mutfaklar",
+            "Gıda Kültürü",
+            "Baharatlar",
+            "Sebzeler",
+            "Yerel Ürünler",
+            "Yemek Kültürü",
+            "Mutfak Tarihi",
+            "Anadolu Coğrafyası",
+            "Geleneksel Yemekler",
+            "Malzemeler"
+        ]
+    },
+    {
+        "resim_adi": "139.jpg",
+        "icerik_ozeti": "Resim, Türk milletinin bağımsızlık mücadelesini, özellikle İstiklal Marşı'nın kabulünü, Büyük Taarruz ve Çanakkale Zaferleri gibi önemli tarihi olayları ve bu zaferlerin mirasını görselleştiren epik bir tarihi sahneyi tasvir etmektedir. Resimde askeri başarılar, liderler, halkın dayanışması ve ulusal gurur temaları ön plandadır.",
+        "etiketler": [
+            "Türk Tarihi",
+            "Milli Mücadele",
+            "İstiklal Marşı",
+            "Büyük Taarruz",
+            "Çanakkale Zaferi",
+            "Türk Kültürü",
+            "Ulusal Bağımsızlık",
+            "Askeri Zaferler",
+            "Milli Mücadele Dönemi",
+            "Türk Milleti",
+            "Vatanseverlik",
+            "Tarih",
+            "Devletleşme"
+        ]
+    },
+    {
+        "resim_adi": "140.jpg",
+        "icerik_ozeti": "Resim, kuzu temalı çeşitli tekerlemeler ve hikayelerden oluşan bir derleme içerir. Her bölüm, farklı bir tema veya eylem üzerine odaklanmaktadır.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Türk Halk Hikâyeleri",
+            "Tekerlemeler",
+            "Mitoloji ve Masallar",
+            "Geleneksel Kültür",
+            "Çocuk Eğitimi",
+            "Sözlü Kültür",
+            "Kuzu",
+            "Hayvanlar",
+            "Eğlence",
+            "Geleneksel Sanatlar"
+        ]
+    },
+    {
+        "resim_adi": "141.jpg",
+        "icerik_ozeti": "Resim, Türk kültürüne ait çeşitli temaları, gelenekleri, bayramları ve kültürel unsurları bir araya getiren zengin bir görseldir. Görselde; 23 Nisan Ulusal Egemenlik ve Çocuk Bayramı gibi milli bayramlar, geleneksel kıyafetler, halk oyunları, yemekler, mitolojik veya tarihi figürler ve kültürel etkinlikler tasvir edilmektedir.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Milli Bayramlar",
+            "23 Nisan Ulusal Egemenlik ve Çocuk Bayramı",
+            "Gelenekler",
+            "Halk Oyunları",
+            "Kültürel Etkinlikler",
+            "Bayramlar",
+            "Türk Halk Kültürü",
+            "Geleneksel Kıyafetler",
+            "Müzik ve Dans",
+            "Kültürel Miras",
+            "Törenler",
+            "Kültürel Unsurlar"
+        ]
+    },
+    {
+        "resim_adi": "142.jpg",
+        "icerik_ozeti": "Resim, İzmir ve çevresinin kültürel zenginliklerini, tarihi izlerini ve yaşam biçimlerini betimleyen bir antoloji niteliğindedir. Bölgenin kültürel mirasını, geleneklerini, yaşam tarzlarını ve insan ilişkilerini simgeleyen çeşitli motifler, semboller ve metinler içerir.",
+        "etiketler": [
+            "İzmir Kültürü",
+            "Ege Kültürü",
+            "Türk Kültürü",
+            "İzmir Tarihi",
+            "Kültürel Miras",
+            "Gelenekler",
+            "Sembolizm",
+            "Coğrafya ve Kültür",
+            "Etnografya",
+            "Yerel Kültür"
+        ]
+    },
+    {
+        "resim_adi": "143.jpg",
+        "icerik_ozeti": "Osmanlı dönemi İstanbul'un lezzetli yemeklerini, tatlılarını ve kültürel unsurlarını tasvir eden zengin bir görseldir. Resim, çeşitli yiyecekleri, hamur işlerini, tatlıları ve mimari/kültürel öğeleri içeren bir kolaj veya harita formatındadır.",
+        "etiketler": [
+            "Osmanlı Mutfağı",
+            "Türk Mutfağı",
+            "Osmanlı Kültürü",
+            "İstanbul",
+            "Lezzetler",
+            "Yemek Sanatı",
+            "Geleneksel Mutfak",
+            "Hamur İşleri",
+            "Tatlılar",
+            "Mutfak Sanatı",
+            "Osmanlı Dönemi",
+            "Kültürel Miras",
+            "Görsel Tarih"
+        ]
+    },
+    {
+        "resim_adi": "144.jpg",
+        "icerik_ozeti": "Resim, Burdur ilinin zengin lezzetlerini, geleneksel yemeklerini, el sanatlarını ve kültürel unsurlarını sergileyen bir görseldir. Bölgenin gastronomi mirasını, geleneksel mutfak kültürünü ve tarihi yaşam biçimlerini temsil eden çeşitli yiyecekler, el sanatları ve yaşam tarzı öğeleri içerir.",
+        "etiketler": [
+            "Burdur Mutfağı",
+            "Burdur Kültürü",
+            "Yerel Lezzetler",
+            "Geleneksel Yemekler",
+            "El Sanatları",
+            "Mutfak Kültürü",
+            "Gastronomi",
+            "Kültürel Miras",
+            "Bölgesel Mutfaklar",
+            "Geleneksel El Sanatları",
+            "Yerel Ürünler",
+            "Tarih ve Kültür"
+        ]
+    },
+    {
+        "resim_adi": "145.jpg",
+        "icerik_ozeti": "Resim, Türk mitolojisi ve kültüründe önemli bir yere sahip olan Dede Korkut hikayelerinden ve Türk geleneklerinden alınan çeşitli kavramları, isimleri ve sembolleri tanıtmaktadır. Resimde, bu kültürel unsurların görsel temsilleri ve açıklamaları yer almaktadır.",
+        "etiketler": [
+            "Dede Korkut",
+            "Korkut Ata",
+            "Türk Kültürü",
+            "Türk Mitolojisi",
+            "Gelenekler",
+            "Semboller",
+            "Hikayeler",
+            "Kültürel Unsurlar",
+            "Oğuz Türkleri",
+            "Atasözleri",
+            "Dile ve Üslup",
+            "Baksı (Şaman)",
+            "Dini ve Ruhani Rolü",
+            "Korkut Ata'nın İsimleri",
+            "Türk Kültürü Öğeleri"
+        ]
+    },
+    {
+        "resim_adi": "146.jpg",
+        "icerik_ozeti": "Bu görsel, masal ve fabl temalarını, masalın ve fablın ne olduğunu, karakterlerini ve temel farklarını açıklayan bir ders materyalidir.",
+        "etiketler": [
+            "Türkçe",
+            "Türk Kültürü",
+            "Masal",
+            "Fabl",
+            "Edebiyat",
+            "Kültür",
+            "Ders Materyali",
+            "Hikaye Anlatımı",
+            "Karakterler",
+            "Temel Farklar"
+        ]
+    },
+    {
+        "resim_adi": "147.jpg",
+        "icerik_ozeti": "Resim, Anadolu kültürüne ait atasözleri ve deyimleri içeren görsel bir materyaldir. Resmin içinde çeşitli yaşam sahneleri, kıyafetler, evler ve geleneksel unsurlar bulunmaktadır. Alt kısımda ise bu atasözleri ve deyimlerle ilgili hikayeler veya öğütler sunulmaktadır.",
+        "etiketler": [
+            "Atasözleri",
+            "Deyimler",
+            "Anadolu Kültürü",
+            "Geleneksel Yaşam",
+            "Edebiyat",
+            "Kültürel Miras",
+            "Hikaye Anlatımı",
+            "Görsel Edebiyat",
+            "Türk Halk Hikayeleri",
+            "Mitoloji ve Folklor"
+        ]
+    },
+    {
+        "resim_adi": "148.jpg",
+        "icerik_ozeti": "Resim, Yunus Emre'nin 'Gönül Dili ve İnsan Sevgisi' temalı şiirinden veya bu temayı işleyen bir metinden alınmış sözleri ve ilgili kültürel/edebi unsurları içermektedir. Metinler, insan sevgisi, gönül dili, sevgi, erdemler ve yaşam felsefesi üzerine derin düşünceleri yansıtmaktadır.",
+        "etiketler": [
+            "Yunus Emre",
+            "Türk Edebiyatı",
+            "Tasavvuf",
+            "İnsan Sevgisi",
+            "Gönül Dili",
+            "Türk Kültürü",
+            "Felsefe",
+            "Edebi Metinler",
+            "Dini ve Ahlak",
+            "Osmanlı Kültürü"
+        ]
+    },
+    {
+        "resim_adi": "149.jpg",
+        "icerik_ozeti": "Resim, çeşitli aktiviteleri, sosyal etkileşimleri ve günlük yaşam senaryolarını mizahi bir dille tasvir eden bir çizgi roman veya karikatür serisidir. İçerikler genellikle aile, arkadaşlar, eğlence, yemek, alışveriş ve günlük zorluklar gibi temaları içerir.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Mizah",
+            "Günlük Yaşam",
+            "Sosyal Etkileşim",
+            "Aile",
+            "Yemek Kültürü",
+            "Alışveriş",
+            "Eğlence",
+            "Gelenekler (İşlevsel)",
+            "Mizahi Anlatım"
+        ]
+    },
+    {
+        "resim_adi": "150.jpg",
+        "icerik_ozeti": "Türk halk oyunları, gelenekleri ve yaşam tarzını betimleyen görsel bir materyaldir.",
+        "etiketler": [
+            "Türk Halk Oyunları",
+            "Gelenekler",
+            "Kültür",
+            "Halk Sanatları",
+            "Müzik",
+            "Kıyafetler",
+            "Dans",
+            "Tarih",
+            "Etnografya",
+            "Geleneksel Yaşam",
+            "Miras"
+        ]
+    },
+    {
+        "resim_adi": "151.jpg",
+        "icerik_ozeti": "Bu görsel, Anadolu kültürünün sözlü mirasını, geleneklerini, yaşam biçimlerini ve değerlerini anlatan zengin bir anlatı sunmaktadır. Farklı yaşam tarzlarını, giyimleri, evleri, hayvanları, toplumsal ilişkileri ve kültürel pratikleri tasvir eden çeşitli sahneler içerir.",
+        "etiketler": [
+            "Anadolu Kültürü",
+            "Sözlü Miras",
+            "Gelenekler",
+            "Yaşam Biçimleri",
+            "Kültür",
+            "Değerler",
+            "Giyim Kuşam",
+            "Ev Yaşamı",
+            "Hayvanlar",
+            "Toplumsal İlişkiler",
+            "Geleneksel Yaşam",
+            "Miras"
+        ]
+    },
+    {
+        "resim_adi": "152.jpg",
+        "icerik_ozeti": "Geleneksel Türk kahvesi, sohbet ve misafirperverlik kültürü üzerine odaklanan bir görseldir. Görselde çeşitli tarihi ve kültürel figürler, geleneksel kıyafetler ve kahve keyfi tasvir edilmiştir.",
+        "etiketler": [
+            "Türk Kahvesi",
+            "Türk Kültürü",
+            "Misafirperverlik",
+            "Sohbet Kültürü",
+            "Tarihsel Figürler",
+            "Geleneksel Kıyafetler",
+            "Kahve Ritüeli",
+            "Edebiyat ve Simgeler",
+            "Sosyal Yaşam",
+            "Kültürel Miras"
+        ]
+    },
+    {
+        "resim_adi": "153.jpg",
+        "icerik_ozeti": "Görsel, Türk mutfağının zenginliğini ve çeşitliliğini sergileyen bir derleme materyalidir. Görselin alt başlıkları ve içerikleri şunları kapsamaktadır: Erzurum Mutfak Kültürü, Oltu Çağ Kebabı, Ana Yemekler ve Kebaplar, Erzurum Su Böreği, Erzurum Katesi, Erzurum Mutfakları gibi temalar altında çeşitli Türk yemekleri, hamur işleri, tatlılar ve diğer kültürel öğeler sunulmaktadır.",
+        "etiketler": [
+            "Türk Mutfağı",
+            "Türk Kültürü",
+            "Yemek Kültürü",
+            "Erzurum Mutfağı",
+            "Kebaplar",
+            "Hamur İşleri",
+            "Tatlılar",
+            "Mutfak Sanatları",
+            "Geleneksel Yemekler",
+            "Kültürel Miras"
+        ]
+    },
+    {
+        "resim_adi": "154.jpg",
+        "icerik_ozeti": "Resim, Ankara'nın kültürel ve tarihi zenginliklerini, geleneksel yaşam biçimlerini, halk müziğini ve kültürel mirasını betimleyen bir görseldir. Metinler, Ankara'nın tarihi, coğrafyası, halkı, gelenekleri ve kültürel unsurları hakkında bilgiler içermektedir.",
+        "etiketler": [
+            "Ankara Kültürü",
+            "Türk Kültürü",
+            "Halk Müziği",
+            "Tarih",
+            "Kültürel Miras",
+            "Gelenekler",
+            "Anadolu Kültürü",
+            "Edebiyat",
+            "Müzik",
+            "Mimari",
+            "Türk Halkı",
+            "Coğrafya",
+            "Tarihsel",
+            "Kültürel",
+            "Geleneksel Yaşam"
+        ]
+    },
+    {
+        "resim_adi": "155.jpg",
+        "icerik_ozeti": "Resim, geleneksel motiflerle süslenmiş bir çerçeve içinde yer alan, çeşitli bilmeceleri ve atasözlerini içeren bir metin koleksiyonudur. Metinler genellikle hikaye anlatımı, felsefe, yaşam bilgeliği ve kültürel değerleri yansıtan kısa ifadelerden oluşmaktadır.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Bilmeceler",
+            "Atasözleri",
+            "Felsefe",
+            "Geleneksel Sanat",
+            "Motifler",
+            "Edebi Metinler",
+            "Kültürel Miras",
+            "Süsleme Sanatı",
+            "Türk Edebiyatı"
+        ]
+    },
+    {
+        "resim_adi": "156.jpg",
+        "icerik_ozeti": "Bu görsel, Türkiye'nin çeşitli coğrafi bölgelerindeki doğal güzellikleri, özellikle de kanyonları ve doğal oluşumları sergileyen bir manzara koleksiyonudur.",
+        "etiketler": [
+            "Türkiye Coğrafyası",
+            "Kanyonlar",
+            "Doğal Peyzajlar",
+            "Doğa Koruma",
+            "Bölgesel Coğrafya",
+            "Doğal Miras",
+            "Doğal Güzellikler"
+        ]
+    },
+    {
+        "resim_adi": "157.jpg",
+        "icerik_ozeti": "Fotoğraf, çeşitli su altı mağaralarını (kanyonları) ve bunların biyolojik çeşitliliğini gösteren bir görseldir.",
+        "etiketler": [
+            "Su Altı Manzaraları",
+            "Kanyonlar",
+            "Biyolojik Çeşitlilik",
+            "Su Altı Keşfi",
+            "Doğal Coğrafya",
+            "Deniz Yaşamı",
+            "Su Altı Fotoğrafçılığı",
+            "Doğa Koruma",
+            "Kanyonlar ve Su Altı Dünyası"
+        ]
+    },
+    {
+        "resim_adi": "158.jpg",
+        "icerik_ozeti": "Bu görsel, av ve iz takibi konusunda uzmanlaşmış iki farklı köpek ırkını (Tarsus Çatalburun ve Trabzon Zerdeva) tanıtmakta ve bu ırkların özelliklerini açıklamaktadır.",
+        "etiketler": [
+            "Av ve İz Takip Köpekleri",
+            "Tarsus Çatalburun",
+            "Trabzon Zerdeva",
+            "Köpek Irkları",
+            "Avcılık",
+            "İz Takibi",
+            "Köpek Irkı Tanıtımı",
+            "Tarsus Çatalburun Özellikleri",
+            "Trabzon Zerdeva Özellikleri"
+        ]
+    },
+    {
+        "resim_adi": "159.jpg",
+        "icerik_ozeti": "Resim, Türkiye Cumhuriyeti'ne giden tarihi yolculuğu, önemli tarihi gerçekleri ve günümüz nesillerini bir araya getiren kapsamlı bir görseldir. Farklı dönemlerden ve yaşam tarzlarından insanları, tarihi olaylara tanıklık eden figürler ve modern yaşam unsurları (uçaklar, teknoloji) ile harmanlanmıştır.",
+        "etiketler": [
+            "Tarih",
+            "Türkiye Cumhuriyeti",
+            "Tarihi Gerçekler",
+            "Cumhuriyet",
+            "Tarihsel Dönemler",
+            "Milli Mücadele",
+            "Türk Kültürü",
+            "Tarihi Figürler",
+            "Eğitim Materyali",
+            "Millî Müsadile",
+            "Cumhuriyetçi",
+            "Kültürel Miras",
+            "Nesiller Arası",
+            "Ulusal Tarih"
+        ]
+    },
+    {
+        "resim_adi": "160.jpg",
+        "icerik_ozeti": "Bu görsel, çocuklara yönelik pozitif mesajlar, milli değerler ve gelecek umutları içeren bir illüstrasyondur. Görselde çocuklar, bayraklar, çiçekler ve çeşitli pozitif ifadelerle çevrelenmiştir.",
+        "etiketler": [
+            "Çocuk Eğitimi",
+            "Milli Değerler",
+            "Vatan Sevgisi",
+            "Gelecek Umudu",
+            "Bayramlar",
+            "Pozitif Mesajlar",
+            "Türk Kültürü",
+            "Eğitim Materyali",
+            "Toplumsal Değerler"
+        ]
+    },
+    {
+        "resim_adi": "161.jpg",
+        "icerik_ozeti": "Antalya bölgesinin zengin mutfak kültürünü, yöresel yemeklerini ve lezzetlerini sergileyen görseldir.",
+        "etiketler": [
+            "Antalya Mutfağı",
+            "Yöresel Yemekler",
+            "Türk Mutfağı",
+            "Gastronomi",
+            "Mutfak Kültürü",
+            "Gıda",
+            "Lezzetler",
+            "Yemekler",
+            "Geleneksel Yemekler",
+            "Antalya",
+            "Meyhane Mutfağı",
+            "Sofralar",
+            "Geleneksel Lezzetler"
+        ]
+    },
+    {
+        "resim_adi": "162.jpg",
+        "icerik_ozeti": "Bu görsel, Türkiye'nin doğal güzelliklerini ve özellikle kanyonlarını tanıtan bir coğrafi ve kültürel materyaldir. Görselde çeşitli kanyonlar, nehirler ve doğal manzaralar sergilenmektedir.",
+        "etiketler": [
+            "Kanyonlar",
+            "Doğal Coğrafya",
+            "Türkiye Doğa Yolları",
+            "Ege Bölgesi Manzaraları",
+            "Muğla Kanyonları",
+            "Doğa Turizmi",
+            "Coğrafi İsimler",
+            "Doğal Peyzajlar"
+        ]
+    },
+    {
+        "resim_adi": "163.jpg",
+        "icerik_ozeti": "Bu görsel, geleneksel Bergama parşömeninin yapım sürecini, kullanılan malzemeleri ve bu el sanatının kültürel önemini gösteren bir ders materyalidir. Resim, parşömenin hazırlanmasından yazılma aşamasına kadar olan süreci adım adım açıklamaktadır.",
+        "etiketler": [
+            "Türk Kültürü",
+            "El Sanatları",
+            "Parşömen",
+            "Bergama",
+            "Tarih",
+            "Edebiyat ve Tarih",
+            "Antik Uygarlıklar",
+            "İslam Sanatı",
+            "Kültürel Miras",
+            "El Yazması",
+            "Sanat Tarihi",
+            "Türk Edebiyatı"
+        ]
+    },
+    {
+        "resim_adi": "164.jpg",
+        "icerik_ozeti": "Resim, Ankara üzerine yazılmış çeşitli ifadeler ve sloganlardan oluşan bir kolajdır. İçerikler; Ankara'nın coğrafyası, tarihi, kültürü, yaşam tarzı ve bazı eleştirel veya duygusal yorumları içerir.",
+        "etiketler": [
+            "Ankara",
+            "Türk Kültürü",
+            "Coğrafya",
+            "Tarih",
+            "Kültür",
+            "Sloganlar",
+            "Metin Sanatı",
+            "Duygusal İfadeler",
+            "Mimari",
+            "Yaşam Tarzı",
+            "Edebiyat (İfade Biçimi)",
+            "Yerel Kimlik"
+        ]
+    },
+    {
+        "resim_adi": "165.jpg",
+        "icerik_ozeti": "Resim, Mustafa Kemal Atatürk'ün önünde, Türk bayrakları ve hilal sembolleri ile yoğun bir coşku ve ulusal birlikteliği temsil eden bir görseldir.",
+        "etiketler": [
+            "Mustafa Kemal Atatürk",
+            "Türk Cumhuriyeti",
+            "Türk Bayrağı",
+            "Hilal Sembolü",
+            "Ulusal Birlik",
+            "Milli Mücadele",
+            "Türk Kültürü",
+            "Tarih",
+            "Atatürk",
+            "Devletçilik",
+            "Milliyetçilik"
+        ]
+    },
+    {
+        "resim_adi": "166.jpg",
+        "icerik_ozeti": "Resim, Türk kültüründe nazar inancını ve bu inancın taşıdığı anlamları, değerleri ve örneklerini konu almaktadır. Özellikle 'nazar' kavramının ne anlama geldiği, hangi durumlarda ortaya çıktığı ve buna karşı alınabilecek önlemler hakkında bilgiler sunulmaktadır.",
+        "etiketler": [
+            "Nazar inancı",
+            "Türk kültürü",
+            "Kültürel değerler",
+            "Nazar boncuğu",
+            "Nazarın anlamı",
+            "Korunma inançları",
+            "Göz ve nazar",
+            "İnançlar",
+            "Meseleler",
+            "Halk anlatıları",
+            "Kişisel ilişkiler",
+            "Genel inanışlar",
+            "Nazarın etkileri",
+            "Korunma yöntemleri"
+        ]
+    },
+    {
+        "resim_adi": "167.jpg",
+        "icerik_ozeti": "Resim, İzmir'in kültürel ve sosyal yaşamını, halkın günlük yaşamını, geleneklerini ve duygularını mizahi ve canlı bir dille betimleyen bir illüstrasyondur. Farklı yaşam tarzlarını, meslekleri, evleri, kıyafetleri ve toplumsal etkileşimleri göstererek İzmir'in özgün karakterini yansıtmaktadır.",
+        "etiketler": [
+            "İzmir kültürü",
+            "İzmir yaşamı",
+            "Türk kültürü",
+            "Sosyal yaşam",
+            "Gelenekler",
+            "Halk sanatı",
+            "Mimari",
+            "Kültürel miras",
+            "İnsan ilişkileri",
+            "Mizah",
+            "Yerel yaşam",
+            "Toplumsal yapı",
+            "Giyim kuşam",
+            "Ev ortamı",
+            "İzmir halkı"
+        ]
+    },
+    {
+        "resim_adi": "168.jpg",
+        "icerik_ozeti": "Resim, Türk kültürüne ait çeşitli gelenekleri, yaşam biçimlerini, kıyafetleri, yemekleri ve mitolojik/dini unsurları içeren bir bilgi grafiğidir.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Gelenekler",
+            "Kıyafetler",
+            "Yemekler",
+            "Yaşam Biçimleri",
+            "Dini İnançlar",
+            "Mitoloji",
+            "Kültürel Unsurlar",
+            "Türk Halk Kültürü"
+        ]
+    },
+    {
+        "resim_adi": "169.jpg",
+        "icerik_ozeti": "Resim, bastonun farklı kullanımlarını, şekillerini ve insanlarla olan etkileşimlerini gösteren bir görsel materyaldir. Bastonun çeşitli bağlamlarda (yürüyüş, destekleme, avlanma vb.) nasıl kullanıldığını betimleyen çizimler ve açıklamalar içerir.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Geleneksel Araçlar",
+            "Baston Kullanımı",
+            "İnsan-Doğa İlişkisi",
+            "Kültürel Sembolizm",
+            "Eski Türk Sanatları Etkisi (Potansiyel)",
+            "Yaşam Tarzı",
+            "Geleneksel Yaşam Biçimleri",
+            "Semboller ve Anlamlar"
+        ]
+    },
+    {
+        "resim_adi": "170.jpg",
+        "icerik_ozeti": "Bu görsel, Erzurum'un kültürel ve tarihi miraslarını, tarihi yapılarını, müzelerini ve önemli kültürel unsurlarını sergileyen bir derleme materyalidir. İçerikler arasında Erzurum'un tarihi yapılarından camilere, medreselere, saraylara, hanlara, kervansaraylara, çarşılara, hanlara ve çeşitli kültürel öğeleri gösteren görseller bulunmaktadır.",
+        "etiketler": [
+            "Erzurum Kültür ve Müzeler",
+            "Tarihi Yapılar",
+            "Mimari",
+            "Kültürel Miras",
+            "Tarih",
+            "İslam Mimarisi",
+            "Erzurum Tarihi",
+            "Müzeler",
+            "Tarihi Eserler",
+            "Mimari Detaylar",
+            "Kültür",
+            "Türk Kültürü",
+            "Tarihsel Yapılar"
+        ]
+    },
+    {
+        "resim_adi": "171.jpg",
+        "icerik_ozeti": "Bu görsel, Türk çini sanatının desenlerini ve bu desenlerin taşıdığı sembolleri sergilemektedir. Görselde çeşitli geometrik, bitkisel ve hayvan motifleri ile birlikte, bu motiflerin kültürel anlamlarını açıklayan etiketler bulunmaktadır.",
+        "etiketler": [
+            "Türk Çini Sanatı",
+            "Desenler",
+            "Semboller",
+            "Geometrik Motifler",
+            "Bitkisel Motifler",
+            "Hayvan Motifleri",
+            "Çintemani",
+            "Kozmik Motifler",
+            "Geometrik Desenler",
+            "Bitkisel Desenler",
+            "Bülut Motifi",
+            "Semboller",
+            "Türk Anlamı",
+            "Hayvanlar",
+            "Çinli Desenler",
+            "Sembollerin Anlamları"
+        ]
+    },
+    {
+        "resim_adi": "172.jpg",
+        "icerik_ozeti": "Resim, Türk tarihi, kültürü, gelenekleri, yaşam biçimleri ve toplumsal yapıları hakkında bilgi veren bir ders materyalidir. İçerik, farklı aşamalara ayrılmış maddelerle düzenlenmiştir.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Tarih",
+            "Gelenekler",
+            "Yaşam Biçimi",
+            "Toplumsal Yapı",
+            "Kültürel Öğeler",
+            "Adımlar",
+            "Mitoloji",
+            "Dini İnançlar",
+            "Sosyal Yapılar"
+        ]
+    },
+    {
+        "resim_adi": "173.jpg",
+        "icerik_ozeti": "Resim, Anadolu kültüründe önemli bir yiyecek olan tarhananın tarihini, çeşitlerini ve kültürel önemini konu alan geleneksel bir illüstrasyondur. Resimde, tarhana ile ilgili farklı isimler (Sultan Sofrasından Halkın Kalbine, Tarhana Nedir? ve Şifa Kaynağı gibi) ve tarhana ile hazırlanan çeşitli yemekler (Tarhana Çorbası, Tarhana Eriği, Tarhana Yağımı vb.) gösterilmektedir. Ayrıca, tarhananın farklı türleri ve bu yiyeceğin kültürel bağlamı görsel olarak sunulmuştur.",
+        "etiketler": [
+            "Tarhana",
+            "Anadolu Kültürü",
+            "Geleneksel Yemekler",
+            "Türk Mutfağı",
+            "Kültürel Miras",
+            "Yiyecek Kültürü",
+            "Tarhana Çeşitleri",
+            "Mutfak Sanatları",
+            "Tarih ve Köken",
+            "Geleneksel İllüstrasyon"
+        ]
+    },
+    {
+        "resim_adi": "174.jpg",
+        "icerik_ozeti": "Doğu ve Güneydoğu Anadolu Bölgesi Kanyonları ve Bölgesi Kanyonları",
+        "etiketler": [
+            "Doğu Anadolu Kanyonları",
+            "Güneydoğu Anadolu Kanyonları",
+            "Kanyonlar",
+            "Coğrafya",
+            "Doğal Güzellikler",
+            "Anadolu Coğrafyası",
+            "Kanyonlar Bölgesi",
+            "Hasankeyf Kanyonları",
+            "Sason Kanyonu",
+            "Karanklık Kanyonu",
+            "Levent Vadisi Kanyonu",
+            "Girlevik Kanyonu",
+            "Munzur Vadisi Kanyonları",
+            "Firat Nehri Kanyonları"
+        ]
+    },
+    {
+        "resim_adi": "175.jpg",
+        "icerik_ozeti": "Görsel, Osmanlı İmparatorluğu'nun farklı yönlerini, yaşam tarzlarını, mimarisini, sosyal yapılarını, kıyafetlerini, geleneklerini ve kültürel unsurlarını detaylı bir şekilde tasvir eden geniş bir tarihi ve kültürel harita/afiş niteliğindedir. Görselde çeşitli odalar, hanlar, kırsal yaşam sahneleri, mimari yapılar, halk figürleri, giysiler, geleneksel yaşam biçimleri ve sosyal etkileşimler yer almaktadır.",
+        "etiketler": [
+            "Osmanlı Kültürü",
+            "Türk Tarihi",
+            "Osmanlı Yaşamı",
+            "Mimari",
+            "Gelenekler",
+            "Kıyafetler",
+            "Sosyal Yapı",
+            "Tarihsel Figürler",
+            "Mimar Sinan Dönemi (İma edilebilecek)",
+            "Osmanlı Sanatları",
+            "Kırsal Yaşam",
+            "Hanlar ve Konaklar",
+            "Geleneksel El Sanatları",
+            "Tarihsel Kostümler",
+            "Osmanlı Kültür ve Medeniyeti"
+        ]
+    },
+    {
+        "resim_adi": "176.jpg",
+        "icerik_ozeti": "Resim, geleneksel Türk motifleri, desenleri ve mitolojik/kültürel figürlerle zenginleştirilmiş bir görseldir. Özellikle Anadolu ve Türk kültürüne ait çeşitli temaları, hikayeleri ve sembolleri içerir.",
+        "etiketler": [
+            "Türk kültürü",
+            "Anadolu kültürü",
+            "Geleneksel desenler",
+            "Türk motifleri",
+            "Minyatür sanatı",
+            "Türk el sanatları",
+            "Giyim ve yaşam biçimi",
+            "Mitoloji",
+            "Kültürel semboller",
+            "Anadolu hikayeleri",
+            "Desenler ve süslemeler",
+            "Tarihsel motifler",
+            "Türk sanatları"
+        ]
+    },
+    {
+        "resim_adi": "177.jpg",
+        "icerik_ozeti": "Resim, İstanbul'un Fethi'nin zaferini ve bu olayın ardındaki azim ile iradeyi tasvir eden tarihi bir sahneyi betimlemektedir. Resimde Osmanlı İmparatorluğu'nun fetih sürecine dair unsurlar, askeri zaferler, padişah figürleri ve dönemin kültürel/siyasi atmosferi görsel olarak aktarılmıştır.",
+        "etiketler": [
+            "Osmanlı Tarihi",
+            "İstanbul'un Fethi",
+            "Tarihsel Resim",
+            "Osmanlı İmparatorluğu",
+            "Savaş ve Fetih",
+            "Padişah",
+            "Askeri Zafer",
+            "Türk Kültürü",
+            "Osmanlı Sanatı",
+            "Tarihi Semboller",
+            "Fetih Dönemi"
+        ]
+    },
+    {
+        "resim_adi": "178.jpg",
+        "icerik_ozeti": "Resim, Türk kültürünü, ekonomiyi, emeği ve toplumsal yaşamı temaları işleyen bir görseldir. Farklı figürler ve semboller aracılığıyla çalışmanın, emeğin, kaynakların yönetimi ve toplumsal ilişkiler vurgulanmaktadır.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Ekonomi",
+            "Emeğin Değeri",
+            "Kaynak Yönetimi",
+            "Toplumsal İlişkiler",
+            "Çalışma Hayatı",
+            "Tüketim",
+            "Refah",
+            "Kültürel Semboller",
+            "Maddi ve Manevi Yaşam"
+        ]
+    },
+    {
+        "resim_adi": "179.jpg",
+        "icerik_ozeti": "Resim, Türk tarihini, kültürünü, mücadelelerini ve ulusal kimliği temalayan geniş bir görseldir. Farklı dönemlerden ve yaşam alanlarından insanları, tarihi olayları, kültürel unsurları ve ulusal değerleri bir araya getirmektedir.",
+        "etiketler": [
+            "Türk Tarihi",
+            "Türk Kültürü",
+            "Ulusal Kimlik",
+            "Milli Mücadele",
+            "Tarihsel Figürler",
+            "Kültürel Miras",
+            "Devrimler",
+            "Milli Mücadele Dönemi",
+            "Atatürk",
+            "Türk Milleti",
+            "Kültürel Değerler",
+            "Eğitim ve Tarih",
+            "Ulusal Dayanışma"
+        ]
+    },
+    {
+        "resim_adi": "180.jpg",
+        "icerik_ozeti": "Bu görsel, Türk kahvesi ve misafir ağırlama geleneği ile ilgili bir kültürel rehberdir. Kahve sunumundan misafirlere yapılan ikramlar ve bu süreçte dikkat edilmesi gereken görgü kuralları anlatılmaktadır.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Türk Kahvesi",
+            "Misafirperverlik",
+            "Görgü Kuralları",
+            "Kültürel Geleneikler",
+            "Davet İkramları",
+            "Evlilik Geleneği"
+        ]
+    },
+    {
+        "resim_adi": "181.jpg",
+        "icerik_ozeti": "Bu görsel, Türk mutfağının zenginliğini ve çeşitli yemeklerini konu alan bir infografiktir. Ana tema 'Çorba'nın Renkli Dünyası: Tekerlemeler ve Sayışmalar'dır. Görselde, farklı çorbaların (Mercimek, Ezogelin, Tarhana vb.) hazırlanış süreçleri, bu yemeklerle ilgili geleneksel sözler ve kültürel bilgiler ile birlikte sunulmaktadır.",
+        "etiketler": [
+            "Türk Mutfağı",
+            "Çorba",
+            "Yemek Kültürü",
+            "Geleneksel Tarifler",
+            "Mutfak Sanatları",
+            "Türk Kültürü",
+            "Mutfak İnfografiği",
+            "Mutfak Tekerlemeleri",
+            "Gıda Kültürü"
+        ]
+    },
+    {
+        "resim_adi": "182.jpg",
+        "icerik_ozeti": "Resim, kültürel belleğin, dilin ve geleneklerin aktarılmasını görselleştiren zengin bir illüstrasyondur. Farklı kültürlere ait figürler, tarihi yapılar, geleneksel kıyafetler ve semboller bir araya getirilerek kültürel mirasın nesiller arası aktarımını vurgulamaktadır.",
+        "etiketler": [
+            "Kültürel Bellek",
+            "Kültürel Aktarım",
+            "Dil",
+            "Gelenekler",
+            "Miras",
+            "Kültür",
+            "Eğitim",
+            "Toplumsal Yaşam",
+            "Tarih",
+            "İletişim",
+            "Bolluk",
+            "Düşünce",
+            "Değerler",
+            "Toplumsal Yapı",
+            "Kültürel Miras",
+            "Geleneksel Yaşam",
+            "Eğitim ve Öğretim",
+            "İnsan İlişkileri"
+        ]
+    },
+    {
+        "resim_adi": "183.jpg",
+        "icerik_ozeti": "Resim, Osmanlı İmparatorluğu dönemine ait askeri ve sivil figürleri, askeri kıyafetleri ve çeşitli tarihi metinleri içeren bir görseldir.",
+        "etiketler": [
+            "Osmanlı İmparatorluğu",
+            "Tarih",
+            "Askeri Tarih",
+            "Osmanlı Askeri Teşkilatı",
+            "Tarihi Figürler",
+            "Osmanlı Kültürü",
+            "Askeri Kıyafetler",
+            "Hükümdarlık Dönemi",
+            "Atatürk",
+            "Tarih Ders Materyali"
+        ]
+    },
+    {
+        "resim_adi": "184.jpg",
+        "icerik_ozeti": "Görsel, çeşitli Türk sanatları, mimarisi, el sanatları ve tarihi müzeleri içeren bir kolajdır. Görselin altındaki metinler, bu görseldeki öğelerin kültürel önemini vurgulamaktadır.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Türk Sanatları",
+            "El Sanatları",
+            "Müzeler",
+            "Mimari",
+            "Seramik",
+            "Tarih",
+            "Kültür",
+            "Anadolu Medeniyetleri",
+            "Çömlek",
+            "Sazlık",
+            "Osmanlı",
+            "Eskişehir",
+            "Kütahya",
+            "Adapazarı",
+            "Van",
+            "Sadrberk",
+            "Güray Müze",
+            "Eskişehir Çağdaş Seramik Sanatları Müzesi",
+            "Türk Tarihi ve Kültür",
+            "Seramik Sanatı",
+            "Mimari Sanatlar"
+        ]
+    },
+    {
+        "resim_adi": "185.jpg",
+        "icerik_ozeti": "Bu görsel, Anadolu kültürüne ait geleneksel müzik aletlerini ve bazı ilgili kavramları sergileyen zengin bir kültürel materyaldir. Görselde çeşitli yaylı çalgılar (bağlama, saz, kemençe vb.), nefesli çalgılar (ney, zurna), vurmalı çalgılar (davul, zırtla) ve diğer müzik aletlerinin çizimleri bulunmaktadır. Alt kısımda ise bu enstrümanlarla ilgili bazı terimler ve kavramlar listelenmiştir.",
+        "etiketler": [
+            "Anadolu Müzikleri",
+            "Geleneksel Enstrümanlar",
+            "Türk Halk Müziği",
+            "Müzik Kültürü",
+            "Enstrüman Tanıtımı",
+            "Etnomüzik",
+            "Anadolu Kültürü",
+            "Müzik Aletleri",
+            "Geleneksel Sanatlar",
+            "Müzik Tarihi"
+        ]
+    },
+    {
+        "resim_adi": "186.jpg",
+        "icerik_ozeti": "Resim, Osmanlı şehirlerinin mimarisi, tarihi ve kültürel unsurlarını görselleştiren bir sanat eseridir. Şehirlerin sessiz hikayelerini anlatan taşlar aracılığıyla medeniyetin farklı yönlerini ve yaşam biçimlerini sergilemektedir.",
+        "etiketler": [
+            "Osmanlı Mimarisi",
+            "Osmanlı Kültürü",
+            "Şehir Mimarlığı",
+            "Tarih",
+            "Mimari Detaylar",
+            "Osmanlı Dönemi",
+            "Kültürel Miras",
+            "Mimari Semboller",
+            "Osmanlı Sanatı",
+            "Mimari Öğeler"
+        ]
+    },
+    {
+        "resim_adi": "187.jpg",
+        "icerik_ozeti": "Resim, Osmanlı dönemine ait veya o dönemin estetik ve kültürel unsurlarını yansıtan bir metin ve görsel kombinasyonudur. Metinler, genellikle Osmanlı kültürüne, yaşam tarzına, ahlak ve değerlere dair felsefi, edebi ve pratik bilgiler içermektedir.",
+        "etiketler": [
+            "Osmanlı Kültürü",
+            "Türk Kültürü",
+            "Osmanlı Edebiyatı",
+            "Osmanlı Ahlakı",
+            "Gelenekler",
+            "Mitoloji ve Sembolizm",
+            "Tarihsel Metinler",
+            "Felsefe",
+            "Dini Bilgiler",
+            "Sanat ve Dekorasyon",
+            "Osmanlı Mimari/Dekoru",
+            "Kültürel Miras"
+        ]
+    },
+    {
+        "resim_adi": "188.jpg",
+        "icerik_ozeti": "Resim, Türk kültürünün zenginliğini yansıtan geleneksel yemekler, mutfak kültürü ve ilgili kavramları sergilemektedir. Özellikle 'Şifa Kaynağı: Türk Çorba Kültürü' başlığı altında çeşitli çorbalar (Adana, Mercimek, Tarhana vb.) ve bu yemeklerin kültürel önemi ile sunumları gösterilmektedir.",
+        "etiketler": [
+            "Türk Mutfağı",
+            "Türk Yemekleri",
+            "Çorba Kültürü",
+            "Geleneksel Yemekler",
+            "Mutfak Kültürü",
+            "Tarhana",
+            "Adana Çorbası",
+            "Mercimek Çorbası",
+            "Yemek Sanatı",
+            "Kültürel Miras",
+            "Türk Kültürü"
+        ]
+    },
+    {
+        "resim_adi": "189.jpg",
+        "icerik_ozeti": "Resim, Türk mutfağının zenginliğini, geleneksel lezzetlerini, yöresel yemekleri ve kültürel unsurları görsel olarak sunan bir derleme materyalidir.",
+        "etiketler": [
+            "Türk Mutfağı",
+            "Yöresel Yemekler",
+            "Geleneksel Lezzetler",
+            "Mutfak Kültürü",
+            "İzmir Mutfağı",
+            "Ege Mutfağı",
+            "Yemek Sanatı",
+            "Türk Kültürü",
+            "Gastronomi",
+            "Mutfak Tarihi"
+        ]
+    },
+    {
+        "resim_adi": "190.jpg",
+        "icerik_ozeti": "Resim, Türklerin ilk yazılı belgeleri olan Orhun Yazıtları'nı ve bu yazıtlarla ilgili kültürel, tarihi ve dilsel bilgileri içeren bir materyaldir.",
+        "etiketler": [
+            "Orhun Yazıtları",
+            "Türk Tarihi",
+            "Dil ve Edebiyat",
+            "Türk Kültürü",
+            "Tarih",
+            "Yazılı Kaynaklar",
+            "Orhun Abideleri",
+            "Türk Dili",
+            "Edebi Metinler",
+            "Kültür Mirası",
+            "Dil Tarihi"
+        ]
+    },
+    {
+        "resim_adi": "191.jpg",
+        "icerik_ozeti": "Bu görsel, Anadolu'nun geleneksel bebekleri, kıyafetleri ve kültürel mirasları hakkında bilgi veren bir materyaldir.",
+        "etiketler": [
+            "Anadolu Bebekleri",
+            "Geleneksel Kıyafetler",
+            "Kültürel Miras",
+            "Bebekler",
+            "Damat Bebekleri",
+            "Soğanlı Bebekler",
+            "Damal Bebekleri",
+            "Folklorik",
+            "Kapadokya",
+            "Sille Bebekleri",
+            "Döşemealtı Bebekleri",
+            "Damal Bebekleri (Ardahan)",
+            "Kapadokya/Ihlara Bebekleri"
+        ]
+    },
+    {
+        "resim_adi": "192.jpg",
+        "icerik_ozeti": "Resim, Osmanlı İmparatorluğu dönemi askeri ve matematiksel terimleri içeren bir ders materyalidir. İçerik, askeri stratejiler, matematiksel hesaplamalar, savaş taktikleri ve ilgili kavramları görsel olarak sunmaktadır.",
+        "etiketler": [
+            "Osmanlı Dönemi",
+            "Askeri Tarih",
+            "Matematik",
+            "Strateji",
+            "Savaş Sanatı",
+            "Matematiksel Eserler",
+            "Tarih",
+            "Askeri Terimler",
+            "Taktikler",
+            "Savaşçılar",
+            "Osmanlı İmparatorluğu Kültürü"
+        ]
+    },
+    {
+        "resim_adi": "193.jpg",
+        "icerik_ozeti": "Resim, kış temalı bir macera hikayesini tasvir etmektedir. Bir araçla (off-road kamyonu) ve çeşitli karakterlerle birlikte karla kaplı, karlı bir araziyi keşfeden bir yolculuğu anlatmaktadır. Resimde, maceranın ve eğlencenin vurgulandığı, geleneksel Türk motifleri ve kültürel unsurlarla harmanlanmış bir sahne bulunmaktadır.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Maceracı Hikaye",
+            "Kış Teması",
+            "Geleneksel Motifler",
+            "Eğlence ve Macera",
+            "Yolculuk",
+            "Karakterler",
+            "Off-road",
+            "Kültürel Sanat"
+        ]
+    },
+    {
+        "resim_adi": "194.jpg",
+        "icerik_ozeti": "Resim, geleneksel Türk motifleri, desenleri ve mitolojik temaları içeren zengin bir görseldir. Özellikle 'Ninniyi Büyümek ve Ninni Gibi Gelmek' gibi ifadelerle çocuklara yönelik ninni ve uyku temalarını işlemektedir. Sahne, bir anne figürünün bebeğini salladığı veya kucağında tuttuğu sıcak ve samimi bir ortamı tasvir etmektedir.",
+        "etiketler": [
+            "Türk Halk Sanatları",
+            "Geleneksel Motifler",
+            "Türk Desenleri",
+            "Mitolojik Temalar",
+            "Çocuk Edebiyatı/Masallar",
+            "Uyku ve Ninni Kültürü",
+            "Geleneksel El Sanatları",
+            "Kültürel Miras",
+            "Anadolu Sanatı",
+            "Geleneksel Tekstil Desenleri"
+        ]
+    },
+    {
+        "resim_adi": "195.jpg",
+        "icerik_ozeti": "Bu görsel, Kazakistan ve çevresinin geleneksel yaşam tarzını, kültürel unsurlarını, kıyafetlerini, yaşam felsefelerini ve geleneksel sanatlarını betimleyen çeşitli figürler ve metinlerden oluşan bir derlemedir. İçerik, Kazak kültürünün derinliklerine inen mitolojik, sosyal ve estetik öğeleri yansıtmaktadır.",
+        "etiketler": [
+            "Kazak Kültürü",
+            "Kazakistan Kültürü",
+            "Geleneksel Kıyafetler",
+            "Kazak Felsefesi",
+            "Kazak Sanatı",
+            "Kültürel Miras",
+            "Kazak Halkı",
+            "Geleneksel Yaşam Tarzı",
+            "Mitoloji",
+            "Etnografi",
+            "Kazakistan Tarihi"
+        ]
+    },
+    {
+        "resim_adi": "196.jpg",
+        "icerik_ozeti": "Doğal bir ortamda, nehir kenarında ve ormanlık alanda geçen, dostluk ve yaşam temalarını işleyen bir illüstrasyon.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Doğa",
+            "Dostluk",
+            "Yaşam",
+            "Doğal Ortam",
+            "Hayvanlar (Kuşlar)",
+            "Bitkiler (Yapraklar)",
+            "İnsan Figürleri",
+            "Edebi İllüstrasyon",
+            "Mitolojik/Folklorik Tema (Dostluk Mesajı)"
+        ]
+    },
+    {
+        "resim_adi": "197.jpg",
+        "icerik_ozeti": "Bu görsel, Türkiye'nin tarihini, spor başarılarını, kültürel figürlerini ve önemli olaylarını içeren zengin bir bilgi panosu veya afişidir. Farklı bölümler halinde çeşitli temaları ele almaktadır.",
+        "etiketler": [
+            "Türkiye Tarihi",
+            "Spor Başarıları",
+            "Kültür",
+            "Tarih",
+            "Milli Kahramanlar",
+            "Spor",
+            "Kültürel Miras",
+            "Önemli Olaylar",
+            "Tarihsel Veriler",
+            "Kültürel Etkinlikler"
+        ]
+    },
+    {
+        "resim_adi": "198.jpg",
+        "icerik_ozeti": "Türk kültüründe ve yaşamında önemli kavramları, değerleri, gelenekleri ve yaşam biçimlerini anlatan bir görseldir.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Türk Değerleri",
+            "Gelenekler",
+            "Yaşam Biçimleri",
+            "Kültürel Unsurlar",
+            "Mitoloji/İnançlar (Potansiyel)",
+            "Giyim Kuşam ve Ritüeller",
+            "Toplumsal Yapı",
+            "Maddi ve Manevi Değerler"
+        ]
+    },
+    {
+        "resim_adi": "199.jpg",
+        "icerik_ozeti": "Bu görsel, Anadolu'nun tarihi ve kültürel zenginliklerini, mimari yapıları, geleneksel yaşam tarzlarını, el sanatlarını, yemekleri ve tarihi figürleri içeren geniş bir kültürel haritadır.",
+        "etiketler": [
+            "Anadolu Kültürü",
+            "Tarih ve Mimari",
+            "Geleneksel Yaşam Tarzı",
+            "El Sanatları",
+            "Mutfak Kültürü (Yemekler)",
+            "Eski ve Tarihi Yapılar",
+            "Kültürel Miras",
+            "Anadolu Medeniyeti",
+            "Geleneksel Kıyafetler",
+            "Etnografik Öğeler",
+            "Burdur ve Mardin Kültürü"
+        ]
+    },
+    {
+        "resim_adi": "200.jpg",
+        "icerik_ozeti": "Resim, tarihi bir mimari yapıyı (muhtemelen bir kale veya eski bir yapı) ve bu yapının etrafındaki doğal/mimari unsurları ile birlikte, altta Arapça veya Osmanlıca gibi dillerde yazılmış metinlerden oluşan bir koleksiyondur. Metinler, genellikle felsefi, edebi veya tarihi temaları işleyen sözler içerir.",
+        "etiketler": [
+            "Tarihi Mimari",
+            "Osmanlı/Türk Kültürü",
+            "Edebiyat ve Metinler",
+            "Sözlü Kültür",
+            "Mimari Tarih",
+            "Kültürel Miras",
+            "Görsel Anlatım",
+            "Tarih Dersleri",
+            "Süsleme Sanatları (Mimaride)",
+            "Edebi Metinler"
+        ]
+    },
+    {
+        "resim_adi": "201.jpg",
+        "icerik_ozeti": "Bu görsel, Türk kültürünün çeşitli yönlerini, geleneklerini, yaşam biçimlerini, sanatlarını ve sosyal yapılarını betimleyen bir özet veya harita niteliğindedir. Görsel, Türklerin tarihsel ve kültürel mirasındaki temel unsurları, ritüelleri, yaşam pratiklerini ve değerleri görsel olarak sınıflandırmaktadır.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Kültürel Miras",
+            "Gelenekler",
+            "Ritüeller",
+            "Yaşam Biçimleri",
+            "Sosyal Yapı",
+            "Tarihsel Unsurlar",
+            "Mitoloji ve İnançlar",
+            "Sanat ve El Sanatları",
+            "Ahlak ve Değerler"
+        ]
+    },
+    {
+        "resim_adi": "202.jpg",
+        "icerik_ozeti": "Resim, Türklerin atalarından miras kalan sözlerden seçilmiş atasözlerini ve atasözü benzeri öğütleri içermektedir. Metinler, aile değerlerini, yaşam felsefesini, ahlakı, çalışmayı, saygıyı ve toplumsal ilişkileri konu almaktadır.",
+        "etiketler": [
+            "Atasözleri",
+            "Türk Kültürü",
+            "Edebiyat",
+            "Felsefe",
+            "Ahlak",
+            "Miras",
+            "Gelenekler",
+            "Yaşam Felsefesi",
+            "Öğütler",
+            "Kültürel Miras"
+        ]
+    },
+    {
+        "resim_adi": "203.jpg",
+        "icerik_ozeti": "Görsel, Türk halk müziği, sanatları, gelenekleri ve kültürel unsurları içeren zengin bir görsel materyaldir. Resimde çeşitli müzisyenler, enstrümanlar (bağlama, ud vb.) ve geleneksel kıyafetler sergilenmektedir. Alt kısımda ise 'Aşık Atışması', 'Gelenek', 'Şarkılar' gibi kültürel temalara işaret eden yazılı ifadeler bulunmaktadır.",
+        "etiketler": [
+            "Türk Halk Müziği",
+            "Müzik ve Sanat",
+            "Geleneksel Enstrümanlar",
+            "Aşık Edebiyatı",
+            "Kültür",
+            "Halk Sanatları",
+            "Gelenekler",
+            "Müzisyenler",
+            "Kültürel Miras",
+            "Türk Kültürü"
+        ]
+    },
+    {
+        "resim_adi": "204.jpg",
+        "icerik_ozeti": "Bu görsel, Türk tarihini ve uygarlıklarını, coğrafi konumları, kültürel unsurları, tarihi yapılar, gelenekler, kıyafetler, yaşam biçimleri ve sanat gibi geniş bir yelpazede sunan zengin bir kültürel haritadır.",
+        "etiketler": [
+            "Türk Tarihi",
+            "Türk Uygarlıkları",
+            "Tarih ve Kültür",
+            "Coğrafya",
+            "Tarihi Yapılar",
+            "Kültürel Unsurlar",
+            "Gelenekler",
+            "Yaşam Biçimleri",
+            "Mimari",
+            "Kıyafetler",
+            "El Sanatları",
+            "Etnografya",
+            "Tarihsel Harita",
+            "Türk Kültürü"
+        ]
+    },
+    {
+        "resim_adi": "205.jpg",
+        "icerik_ozeti": "Bu görsel, Amasya bölgesinin tarihi, kültürel ve coğrafi unsurlarını betimleyen geniş bir panoramadır. Bölgenin tarihi yapıları, doğal manzaraları, geleneksel yaşam biçimleri ve kültürel öğeleri sergilenmektedir.",
+        "etiketler": [
+            "Tarih",
+            "Kültür",
+            "Coğrafya",
+            "Mimari",
+            "Tarihi Yapılar",
+            "Efsaneler",
+            "Bölge Tanıtımı",
+            "Geleneksel Yaşam",
+            "Kültürel Miras",
+            "Tarihsel Manzaralar",
+            "Kültürel Unsurlar"
+        ]
+    },
+    {
+        "resim_adi": "206.jpg",
+        "icerik_ozeti": "Resim, Türk kabilelerinin yaşam tarzını, evlerini, geleneklerini ve festivallerini betimleyen zengin bir görseldir. Farklı kabilelerin yaşam alanları, mimarileri, kıyafetleri, günlük aktiviteleri ve kültürel etkinlikleri sergilenmektedir.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Kabileler",
+            "Yaşam Tarzı",
+            "Mimari",
+            "Gelenekler",
+            "Festivaller",
+            "Kültürel Miras",
+            "Tarih",
+            "Kabile Yaşamı",
+            "Evler",
+            "Kıyafetler",
+            "Topluluk",
+            "Geleneksel Yaşam"
+        ]
+    },
+    {
+        "resim_adi": "207.jpg",
+        "icerik_ozeti": "Erzurum ve çevresindeki kış temalı, sevimli karakterlerle dolu bir yolculuk ve macera hikayesini anlatan illüstrasyon.",
+        "etiketler": [
+            "Erzurum",
+            "Kış",
+            "Yılbaşı/Kış Tatili",
+            "Seyahat",
+            "Macera",
+            "Aile",
+            "Doğa",
+            "Kültür",
+            "Hikaye Anlatımı",
+            "İllüstrasyon",
+            "Coğrafya (Erzurum)"
+        ]
+    },
+    {
+        "resim_adi": "208.jpg",
+        "icerik_ozeti": "Bu görsel, Ankara'nın kültürel mirasını, tarihi yapılarını, geleneklerini ve kültürel unsurlarını sergileyen zengin bir görsel materyaldir. Bölüm başlıkları aracılığıyla şehrin tarihi ve kültürel zenginlikleri vurgulanmaktadır.",
+        "etiketler": [
+            "Ankara",
+            "Kültürel Miras",
+            "Tarih",
+            "Mimarlık",
+            "Gelenekler",
+            "Anadolu Kültürü",
+            "Tarihi Yapılar",
+            "Etnik Kültürler",
+            "Ankara Tarihi",
+            "Kültürel Unsurlar",
+            "Miras",
+            "Geleneksel Etnikler",
+            "Anıtsal Yapılar",
+            "Tarihsel Derinlik"
+        ]
+    },
+    {
+        "resim_adi": "209.jpg",
+        "icerik_ozeti": "Resim, geleneksel Türk sanatları motiflerini, desenlerini ve bu motiflerle ilgili kültürel bilgileri içeren bir görseldir. İçerik, çeşitli desenlerin (örneğin, hayvan figürleri, bitkisel motifler) ve bunların anlamlarını veya kullanım bağlamlarını açıklamaktadır.",
+        "etiketler": [
+            "Türk Sanatları",
+            "Geleneksel Desenler",
+            "Motifler",
+            "Ebru Sanatı",
+            "Türk Kültürü",
+            "Halk Sanatları",
+            "Sembolizm",
+            "Dekorasyon",
+            "Sanatsal Motifler"
+        ]
+    },
+    {
+        "resim_adi": "210.jpg",
+        "icerik_ozeti": "Bu görsel, Osmanlı mimarisinin ve sanatının estetik ve manevi yönlerini, özellikle de kuş evleri (konutlar) üzerine odaklanan bir tarihi ve kültürel materyaldir. Mimari unsurlar, yapı tipleri, kütleler, malzeme ve yaşam biçimleri gibi konuları içermektedir.",
+        "etiketler": [
+            "Osmanlı Mimarisi",
+            "Mimari Tarihi",
+            "Kuş Evleri (Konutlar)",
+            "Estetik",
+            "Maneviyat",
+            "Mimari Unsurlar",
+            "Yapı Tipleri",
+            "Malzeme Kullanımı",
+            "Osmanlı Kültürü",
+            "İnanç ve Sosyal Yaşam",
+            "Tarihsel Yapılar",
+            "Hücre (Oyuk) Tipi",
+            "Çıkıntılı (Köşk) Tipi",
+            "Saray Tipi",
+            "Mimarî Kriterleri",
+            "İç Mekan Düzeni",
+            "Dini İnançlar",
+            "Osmanlı Evleri"
+        ]
+    },
+    {
+        "resim_adi": "211.jpg",
+        "icerik_ozeti": "Resim, İzmir şehrini ve çevresini betimleyen tarihi bir görseldir. Şehrin doğal güzelliklerini, mimarisini, kültürel unsurlarını ve yaşam tarzını anlatmaktadır.",
+        "etiketler": [
+            "İzmir",
+            "Ege Bölgesi",
+            "Tarih",
+            "Mimari",
+            "Kültür",
+            "Şehir Manzarası",
+            "Tarihi",
+            "Coğrafya",
+            "Ege Kültürü",
+            "Tarihsel",
+            "Mitolojik",
+            "Gemi Seyri",
+            "Tarihsel Mimari",
+            "Eski Şehir",
+            "Kültürel Miras"
+        ]
+    },
+    {
+        "resim_adi": "212.jpg",
+        "icerik_ozeti": "Bu görsel, Amasya bölgesinin geleneksel yemeklerini ve lezzetlerini sergileyen bir kültürel materyaldir. Görselde çeşitli yöresel yemeklerin (çorbalar, kebaplar, tatlılar vb.) görselleri ve isimleri yer almaktadır.",
+        "etiketler": [
+            "Türk Mutfağı",
+            "Amasya Kültürü",
+            "Yöresel Yemekler",
+            "Geleneksel Mutfak",
+            "Türk Kültürü",
+            "Mutfak Sanatları",
+            "Gastronomi",
+            "Yemek Kültürü",
+            "Coğrafi Yemekler",
+            "Geleneksel Sofralar",
+            "Amasya Lezzetleri"
+        ]
+    },
+    {
+        "resim_adi": "213.jpg",
+        "icerik_ozeti": "Resim, İzmir'in kültürel, tarihi ve sanatsal zenginliklerini, önemli mekanlarını, müzelerini, tarihi yapılarını ve kültürel etkinliklerini gösteren detaylı bir harita veya görseldir. Bölge, geleneksel motifler ve mimari unsurlarla zenginleştirilmiştir.",
+        "etiketler": [
+            "İzmir Kültürü",
+            "İzmir Sanatları",
+            "Tarihi Mekanlar",
+            "Müzeler",
+            "Kültürel Miras",
+            "Mimari",
+            "Geleneksel Motifler",
+            "Efsaneler ve Hikayeler",
+            "Kültürel Etkinlikler",
+            "İzmir Tarihi"
+        ]
+    },
+    {
+        "resim_adi": "214.jpg",
+        "icerik_ozeti": "Bu görsel, Türk kültüründe önemli bir yere sahip olan çobanlık ve koruma köpeklerinin çeşitli ırklarını ve görünümlerini sergilemektedir. Görselde farklı köpek ırkları (Sivas Kangalı, Akbaş Çoban Köpeği, Aksaray Malakisi, Kars Kafkası, Karaman Çoban Köpeği vb.) gösterilmekte ve bu köpeklerin yaşam tarzlarıyla ilişkilendirilmektedir.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Çobanlık Kültürü",
+            "Koruma Köpekleri",
+            "Köpek Irkları",
+            "Türk Halkı",
+            "Hayvancılık",
+            "Kültürel Miras",
+            "Geleneksel Irklar",
+            "Boşcopekler"
+        ]
+    },
+    {
+        "resim_adi": "215.jpg",
+        "icerik_ozeti": "Bu görsel, Türklerde hayvan yetiştiriciliği ve eğitimi ile ilgili geleneksel uygulamaları ve karakterleri konu alan bir ders materyalidir.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Hayvancılık",
+            "Karakterler",
+            "Eğitim Süreçleri",
+            "Kafkas ve Çoban Köpeği",
+            "Karakter Yapısı",
+            "Eğitim Süreçleri (Genel)",
+            "Büyük Koruma Köpekleri",
+            "Erken Sosyalleşme",
+            "Kontrol",
+            "Trabzon Zerdeva ve Tarsus Çatalburun"
+        ]
+    },
+    {
+        "resim_adi": "216.jpg",
+        "icerik_ozeti": "Resim, Türk kültürüne ait çeşitli gelenekleri, kıyafetleri, el sanatlarını, yemekleri ve yaşam tarzını görsel olarak sunan bir derleme veya posterdir. İçerik, geleneksel motifler, halk oyunları, kıyafetler (örneğin, fes, yelek), el işleri ve kültürel etkinliklere odaklanmaktadır.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Gelenekler",
+            "Kültürel Miras",
+            "Halk Sanatları",
+            "El Sanatları",
+            "Kıyafetler",
+            "Halk Oyunları",
+            "Geleneksel Motifler",
+            "Türk Halk Kültürü",
+            "Geleneksel Yaşam Tarzı",
+            "Müzik ve Dans",
+            "El İşi"
+        ]
+    },
+    {
+        "resim_adi": "217.jpg",
+        "icerik_ozeti": "Resim, yorganla ilgili yaygın deyimleri ve bu deyimlerin anlamlarını sunmaktadır.",
+        "etiketler": [
+            "Türkçe",
+            "Türk Kültürü",
+            "Deyimler",
+            "Anlamlar",
+            "Yorgan",
+            "Kültürel İfadeler",
+            "Sözcük Bilgisi"
+        ]
+    },
+    {
+        "resim_adi": "218.jpg",
+        "icerik_ozeti": "Resim, Türk kültüründe önemli bir yere sahip olan tasbih sanatı, kullanılan malzemeler ve bu sanatla ilgili çeşitli nesneleri göstermektedir. Tasbihlerin farklı türleri, üzerlerindeki desenler, kullanılan malzemeler (boncuklar, ahşap vb.) ve bunların kültürel anlamları detaylandırılmıştır.",
+        "etiketler": [
+            "Türk Tasbih Sanatı",
+            "Tasbih Malzemeleri",
+            "Boncuklar ve Desenler",
+            "Hayıvanal Ürünler (Deriler, Kemikler)",
+            "Altın ve Gümüş İşçiliği",
+            "Döğal Taşlar ve Madenler",
+            "Tebbihin Bölümleri ve Formları",
+            "İslami Sanat ve Kültür",
+            "Maddi Değerler ve Geri Dönüşüm",
+            "Hayıvan Ürünleri (Deriler, Kürkler)",
+            "Altın ve Gümüş Takılar",
+            "Sanatsal Nesneler"
+        ]
+    },
+    {
+        "resim_adi": "219.jpg",
+        "icerik_ozeti": "Bu görsel, Türk kültüründe boza (türkü) ile ilgili geleneksel yaşamı, beslenme alışkanlıklarını, kültürel unsurları ve sağlıkla ilgili bilgileri birleştiren zengin bir görsel materyaldir.",
+        "etiketler": [
+            "Bozaca",
+            "Türk Kültürü",
+            "Geleneksel Yaşam",
+            "Beslenme Alışkanlıkları",
+            "Sağlık ve Besin Değeri",
+            "Kültürel Unsurlar",
+            "Ev ve Yaşam",
+            "Bozaca Kültürü",
+            "Geleneksel Yiyecekler",
+            "Beslenme Bilgisi",
+            "Vefa Bozacı"
+        ]
+    },
+    {
+        "resim_adi": "220.jpg",
+        "icerik_ozeti": "Geniş bir açık alanda, doğal bir manzara önünde, çeşitli ırklarda büyük Türk çoban ve koruma köpeklerinin bir arada bulunduğu pastoral bir sahne. Köpekler, otlakta veya taş bir zeminde durmakta olup, etraflarında dağlık ve kır manzarası bulunmaktadır.",
+        "etiketler": [
+            "Türk kültürü",
+            "Türk toplumu",
+            "hayvancılık",
+            "çobanlık",
+            "koruma köpekleri",
+            "köpek ırkları",
+            "pastoral manzara",
+            "doğa",
+            "Türk halkı",
+            "geleneksel yaşam",
+            "hayvanlarla ilişki",
+            "etnik kültür"
+        ]
+    },
+    {
+        "resim_adi": "221.jpg",
+        "icerik_ozeti": "Resim, Türk halk edebiyatının önemli bir türü olan koşma veya ağıt tarzında, genellikle halk ozanlarının veya halk hikayecilerinin sözlü geleneğinden gelen, yaşamın farklı yönlerini, duygusal durumları ve toplumsal gözlemleri betimleyen sözlerden oluşmaktadır. Metinler, yaşam deneyimleri, aşk, ayrılık, doğa, insan ilişkileri ve kader gibi temaları işlemektedir.",
+        "etiketler": [
+            "Türk Halk Edebiyatı",
+            "Halk Sözlü Geleneği",
+            "Deyimler ve Atasözleri",
+            "Halk Hikayeleri",
+            "Sözlü Kültür",
+            "Edebiyat",
+            "Kültürel Miras",
+            "Geleneksel İfade Biçimleri",
+            "Türk Kültürü"
+        ]
+    },
+    {
+        "resim_adi": "222.jpg",
+        "icerik_ozeti": "Resim, Ebru sanatının estetik desenlerini ve bu desenlerle ilişkilendirilen şiirsel/metaforik metinleri birleştiren sanatsal bir çalışmadır. Görselde suyun akışını ve renklerin karışımını temsil eden soyut desenler (ebru tekniği ile oluşturulmuş gibi) ve bu desenlere eşlik eden, derin anlamlar içeren edebi metinler yer almaktadır.",
+        "etiketler": [
+            "Ebru Sanatı",
+            "Türk Sanatları",
+            "Desen Sanatı",
+            "Su Boyama",
+            "Türk Kültürü",
+            "Edebiyat ve Sanat İlişkisi",
+            "Motifler",
+            "Süsleme Sanatı",
+            "Görsel Sanatlar",
+            "Mecazi Anlatım",
+            "Estetik",
+            "Türk Edebiyatı"
+        ]
+    },
+    {
+        "resim_adi": "223.jpg",
+        "icerik_ozeti": "Resim, köpekleri ve onlarla ilgili çeşitli temaları içeren bir görseldir. Görselin altında, köpeklerle ilgili etik kurallar, davranışlar, eğitim ve sosyalleşme konularını ele alan metinsel bilgiler yer almaktadır.",
+        "etiketler": [
+            "köpekler",
+            "hayvanlar",
+            "eğitim",
+            "sosyalleşme",
+            "davranış",
+            "etik",
+            "Türk kültürü",
+            "hayvancılık",
+            "insan ilişkileri"
+        ]
+    },
+    {
+        "resim_adi": "224.jpg",
+        "icerik_ozeti": "Resim, aile bağlarını, nesiller arası ilişkileri, yaşlılara saygıyı ve gelenekleri konu alan bir kültürel çizimdir. Farklı yaşam evrelerini ve aile üyelerinin rolleri gösterilmektedir.",
+        "etiketler": [
+            "Aile İlişkileri",
+            "Nesiller Arası Bağlar",
+            "Gelenekler",
+            "Yaşlılara Saygı",
+            "Baba Figürü",
+            "Aile Mirası",
+            "Kültürel Değerler",
+            "Toplumsal Yapı",
+            "Geleneksel Yaşam"
+        ]
+    },
+    {
+        "resim_adi": "225.jpg",
+        "icerik_ozeti": "Bu görsel, geleneksel Türk el sanatları, giyim tarzları, motifler ve kültürel öğeleri içeren zengin bir desen veya el yazması stilinde bir tasvirdir.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Geleneksel Motifler",
+            "Türk El Sanatları",
+            "Kültürel Desenler",
+            "Tarihsel Giysiler",
+            "Desen Sanatı",
+            "Anadolu Kültürü",
+            "Motifler",
+            "İlmekler",
+            "Desenler",
+            "Giyim Kültürü"
+        ]
+    },
+    {
+        "resim_adi": "226.jpg",
+        "icerik_ozeti": "Görsel, Türk halıcılığı, el sanatları, motifler ve kültürel unsurları içeren geniş bir görsel materyaldir. Halı desenleri, geleneksel motifler, el işçiliği örnekleri, Türk kültürünün sanatsal yönlerini sergilemektedir.",
+        "etiketler": [
+            "Türk Halıları",
+            "Halı Desenleri",
+            "El Sanatları",
+            "Türk Kültürü",
+            "Motifler",
+            "Geleneksel Sanatlar",
+            "Tekstil Sanatları",
+            "Kültürel Miras",
+            "Desenler",
+            "Tasarım"
+        ]
+    },
+    {
+        "resim_adi": "227.jpg",
+        "icerik_ozeti": "Resim, Türkiye Cumhuriyeti'nin sembolleri, tarihi ve ulusal duyguları ifade eden çeşitli Türkçe ifadelerle zenginleştirilmiş bir görseldir. Temel olarak Türk bayrağı, ulusal bağımsızlık, vatan sevgisi, mücadele ve milli kimlik temaları işlenmektedir.",
+        "etiketler": [
+            "Türk Bayrağı",
+            "Türkiye Cumhuriyeti",
+            "Milli Duygular",
+            "Vatan Sevgisi",
+            "Bağımsızlık",
+            "Milli Mücadele",
+            "Türk Kültürü",
+            "Ulusal Kimlik",
+            "Atatürk",
+            "Bayrak",
+            "Milli",
+            "Vatan",
+            "Hürriyet",
+            "Mücadele",
+            "Ankara",
+            "Tarih",
+            "Kültür"
+        ]
+    },
+    {
+        "resim_adi": "228.jpg",
+        "icerik_ozeti": "Resim, Osmanlı döneminin önemli düşünürlerinden ve sanatçılarından olan Neyzen Tevfik'i tasvir etmektedir. Resmin altında, onun yaşamı, eserleri ve felsefesi hakkında çeşitli alıntılar ve bilgiler yer almaktadır.",
+        "etiketler": [
+            "Neyzen Tevfik",
+            "Osmanlı Dönemi Edebiyatı",
+            "Türk Kültürü",
+            "Düşünürler",
+            "Edebi Eserler",
+            "Felsefe",
+            "Sanat Tarihi",
+            "Osmanlı İmparatorluğu",
+            "Tevfik",
+            "Edebiyat",
+            "Kültür"
+        ]
+    },
+    {
+        "resim_adi": "229.jpg",
+        "icerik_ozeti": "Erzurum'un kış temalı, eğlenceli ve kültürel unsurları içeren bir çizimdir. Resimde Erzurum'un mimarisi, karla kaplı manzaralar, geleneksel kıyafetler giymiş insanlar, kış aktiviteleri (buzda paten, karla kayma), kış temalı evler ve genel olarak Erzurum'un sıcakkanlı atmosferini yansıtan bir sahne tasvir edilmiştir.",
+        "etiketler": [
+            "Erzurum",
+            "Kış Kültürü",
+            "Türk Kültürü",
+            "Erzurum Macerası",
+            "Kış Eğlencesi",
+            "Kış Tatili",
+            "Geleneksel Mimari",
+            "Kış Aktiviteleri",
+            "Erkek ve Kadın Figürleri",
+            "Kış Manzarası",
+            "Eğlence",
+            "Kültürel Materyal"
+        ]
+    },
+    {
+        "resim_adi": "230.jpg",
+        "icerik_ozeti": "Resim, Türk tarihinin stratejik akınlarını, beylikleri ve stratejik unsurlarını görselleştiren bir ders materyalidir. İçerik, Türk devletlerinin askeri ve stratejik yapılarını, beyliklerin önemini ve tarihi olayları konu almaktadır.",
+        "etiketler": [
+            "Türk Tarihi",
+            "Strateji",
+            "Askeri Yapılar",
+            "Beylikler",
+            "Tarihsel Olaylar",
+            "Türk Devletleri",
+            "Savaş ve Stratejiler",
+            "Kültür ve Tarih",
+            "Askeri Sanat",
+            "Tarih Ders Materyali"
+        ]
+    },
+    {
+        "resim_adi": "231.jpg",
+        "icerik_ozeti": "Resim, geleneksel Türk motifleri, desenleri ve halk hikayelerinden veya atasözlerinden esinlenilmiş bir görseldir. Özellikle Anadolu kültürü ve yaşam tarzını yansıtan figürler, kıyafetler ve doğa unsurları içerir.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Anadolu Kültürü",
+            "Geleneksel Desenler",
+            "Halk Sanatları",
+            "Motifler",
+            "Kültürel İkonografi",
+            "Edebiyat ve Halk Hikayeleri",
+            "Geleneksel Kıyafetler",
+            "Mitoloji/Doğa Unsurları",
+            "Türk Halk Edebiyatı",
+            "Desen Sanatı"
+        ]
+    },
+    {
+        "resim_adi": "232.jpg",
+        "icerik_ozeti": "Bu görsel, Türk dili, edebiyatı ve kültürü dersi bağlamında çeşitli kültürel kavramları, gelenekleri, yaşam biçimlerini ve insan ilişkilerini konu alan bir materyaldir. Görselde, toplumsal yaşamla ilgili çeşitli başlıklar ve bu başlıkların altında ilgili görseller/açıklamalar bulunmaktadır.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Sosyal Yaşam",
+            "Gelenekler",
+            "İnsan İlişkileri",
+            "Kültürel Kavramlar",
+            "Toplumsal Yapı",
+            "Yaşam Biçimleri",
+            "Eğitim Materyali",
+            "Türk Kültürüne Özgü Kavramlar"
+        ]
+    },
+    {
+        "resim_adi": "233.jpg",
+        "icerik_ozeti": "Türkiye Cumhuriyeti'nin kuruluşunun kutlandığı, coşkulu bir bayram atmosferini yansıtan, çocukların ve yetişkinlerin yoğun katılımıyla dolu neşeli bir görseldir. Görselde Türk bayrakları, balonlar ve büyük bir Atatürk portresi ön plandadır.",
+        "etiketler": [
+            "Türkiye Cumhuriyeti",
+            "Atatürk",
+            "Cumhuriyet Bayramı",
+            "Milli Mücadele",
+            "Türk Kültürü",
+            "Bayram Coşkusu",
+            "Çocuklar",
+            "Bayram Kutlamaları",
+            "Türk Bayrağı",
+            "Milli Duygular",
+            "Tarih",
+            "Kültür ve Miras"
+        ]
+    },
+    {
+        "resim_adi": "234.jpg",
+        "icerik_ozeti": "Bu görsel, Türkiye'nin coğrafi bölgelerini (1'den 7'ye kadar) ve her bölgenin kendine özgü kültürel unsurlarını, geleneklerini, yaşam tarzlarını ve müzik/ezgilere dair görsel bir rehber sunmaktadır. Her bölge için çeşitli mimari yapılar, kıyafetler, doğal çevreler ve kültürel öğeler tasvir edilmiştir.",
+        "etiketler": [
+            "Türkiye Coğrafyası",
+            "Bölgesel Kültürler",
+            "Türk Halk Kültürü",
+            "Müzik ve Ezgiler",
+            "Mimari",
+            "Gelenekler",
+            "Kültürel Miras",
+            "Coğrafi Bölünmeler",
+            "Eğitim Materyali"
+        ]
+    },
+    {
+        "resim_adi": "235.jpg",
+        "icerik_ozeti": "Resim, geleneksel Türk sanatları, desenler, renkler ve motifler üzerine odaklanan bir görsel materyaldir. Özellikle kumaş desenleri, motiflerin anlamları ve kullanılan teknikler hakkında bilgi vermektedir.",
+        "etiketler": [
+            "Türk Sanatları",
+            "Geleneksel Desenler",
+            "Renkler ve Motifler",
+            "Kumaş Desenleri",
+            "Desenler ve Anlamları",
+            "Tasarım İlkeleri",
+            "Desen Türleri",
+            "Motifler",
+            "Teknikler",
+            "Geleneksel Sanatlar",
+            "Türk Kültürü",
+            "Dekoratif Desenler",
+            "İlmekler ve Şablonlar"
+        ]
+    },
+    {
+        "resim_adi": "236.jpg",
+        "icerik_ozeti": "Resim, geleneksel Türk çay kültürünü, bitkisel içerikleri ve sağlık faydalarını birleştiren bir görseldir. Özellikle limon kabuğu, naneli kabuğu, zencefil, hatmi çiçeği, çörek otu, tarçın gibi doğal baharatların ve bitkilerin kullanıldığı bir içecek (muhtemelen çay) sunulmaktadır. Görselde, bu içeceğin sağlık faydaları ve bazı kültürel bilgiler de belirtilmiştir.",
+        "etiketler": [
+            "Türk Çay Kültürü",
+            "Bitkisel İçecekler",
+            "Geleneksel Türk İksirleri",
+            "Sağlık Faydaları",
+            "Limon Kabuğu",
+            "Naneli Kabuğu",
+            "Zencefil",
+            "Hatmi Çiçeği",
+            "Çörek Otu",
+            "Tarçın",
+            "İçecek Kültürü",
+            "Geleneksel Tıbbım",
+            "Bitkisel Tedaviler",
+            "Sağlıklı Yaşam"
+        ]
+    },
+    {
+        "resim_adi": "237.jpg",
+        "icerik_ozeti": "Topraktan Sanata: Anadolu'nun Çamurla İmtihanı",
+        "etiketler": [
+            "Türk Kültürü",
+            "Anadolu Kültürü",
+            "Sanat Tarihi",
+            "Çamur",
+            "Tarımsal Kültür",
+            "El Sanatları",
+            "Geleneksel Zanaat",
+            "Toprakla İlişki",
+            "Anadolu",
+            "Etnografya"
+        ]
+    },
+    {
+        "resim_adi": "238.jpg",
+        "icerik_ozeti": "Görsel, Türk kültürüne ait çeşitli kavramları, gelenekleri, tarihi figürleri ve kültürel öğeleri içeren zengin bir görseldir. Metinler, geleneksel kıyafetler, müzik aletleri, mitolojik unsurlar ve yaşam biçimleriyle ilgili ifadelerle doludur.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Türk Edebiyatı",
+            "Türk Gelenekleri",
+            "Türk Kültür Öğeleri",
+            "Geleneksel Motifler",
+            "Türk Sanatları",
+            "Kültürel İfadeler",
+            "Tarih ve Mitoloji",
+            "Geleneksel Kıyafetler",
+            "Müzik ve Sanat",
+            "Kültürel Miras"
+        ]
+    },
+    {
+        "resim_adi": "239.jpg",
+        "icerik_ozeti": "Resim, Türk kültüründe önemli olan bayramlar, gelenekler ve kutlamalar temalarını içeren görsel bir materyaldir. Görselde çeşitli bayramlara ait temalar, dilekler ve kültürel unsurlar bulunmaktadır.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Bayramlar",
+            "Gelenekler",
+            "Kutlamalar",
+            "Türk Halk Kültürü",
+            "Dini Bayramlar",
+            "Milli Bayramlar",
+            "Kültürel Unsurlar",
+            "Eğlence",
+            "Görsel Materyal"
+        ]
+    },
+    {
+        "resim_adi": "240.jpg",
+        "icerik_ozeti": "Resim, taşçuların çeşitli eylemlerini, yaşamdaki zorlukları ve bu durumlarla ilgili atasözlerini/felsefeleri betimleyen bir görseldir. İnsanların fiziksel güçle mücadelelerini, dayanışmayı ve hayatın zorluklarına karşı tutumlarını gösterir.",
+        "etiketler": [
+            "Taşçılar",
+            "İnsanlar",
+            "Fiziksel Güç",
+            "Dayanışma",
+            "Atasözleri",
+            "Felsefe",
+            "Mücadele",
+            "Toplumsal Yaşam",
+            "Kültür",
+            "Eylem",
+            "İnsan İlişkileri"
+        ]
+    },
+    {
+        "resim_adi": "241.jpg",
+        "icerik_ozeti": "Resim, Nasreddin Hoca'nın bilgece yaşam felsefesini, bilgelik, umut, sabır ve erdem gibi değerleri Türk kültürü bağlamında görselleştiren bir illüstrasyondur. Resimde Hoca'nın çevresinde oturan figürler, toplumsal ilişkileri, erdemli yaşamı ve hayatın zorluklarına karşı duruşu temsil etmektedir.",
+        "etiketler": [
+            "Nasreddin Hoca",
+            "Türk Kültürü",
+            "Bilgelik",
+            "Felsefe",
+            "Umut",
+            "Sabır",
+            "Erdem",
+            "Kültürel Miras",
+            "Hoca",
+            "Gelenekler",
+            "Toplumsal Yaşam",
+            "Miras",
+            "İlham",
+            "Hikmet"
+        ]
+    },
+    {
+        "resim_adi": "242.jpg",
+        "icerik_ozeti": "Resim, geleneksel Türk ebru sanatının çeşitli desenlerini ve bu desenlerin isimlerini göstermektedir. Farklı ebru teknikleriyle elde edilen desenler ve bunların adları listelenmiştir.",
+        "etiketler": [
+            "Ebru Sanatı",
+            "Türk Sanatı",
+            "Geleneksel Sanatlar",
+            "Desenler",
+            "Battal Ebru",
+            "Gel-git Ebru",
+            "Şal Ebru",
+            "Battal Ebru (Açıklama: Boyalarla elde edilen desenler)",
+            "Gel-git Ebru (Açıklama: Dalgalı desenler)",
+            "Bülbül Yuvasi",
+            "Hatıp Ebru",
+            "Akkase Ebru",
+            "Ebru Teknikleri",
+            "Türk Kültürü",
+            "Sanat Tarihi"
+        ]
+    },
+    {
+        "resim_adi": "243.jpg",
+        "icerik_ozeti": "Bu görsel, Türk kültürünü, tarihini, yaşam tarzını, mimarisini ve önemli figürlerini kapsayan zengin bir görsel materyaldir. Farklı bölümler halinde çeşitli temaları sunmaktadır.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Türk Tarihi",
+            "Tarih Posterleri",
+            "Kültürel Miras",
+            "Geleneksel Türk Çorbaları",
+            "Atatürk ve Milli Mücadele",
+            "Ankara Kalesi",
+            "Cumhuriyet ve Tarih",
+            "Müzeler ve Kültürel Miras",
+            "Eğelinen Çorbalar (Yayla Çorbası, Atatürk Çorbası vb.)",
+            "Tarihi Figürler",
+            "Mimari Yapılar (Anıtkabir, Ankara Kalesi)",
+            "Geleneksel Yemekler ve Kültür"
+        ]
+    },
+    {
+        "resim_adi": "244.jpg",
+        "icerik_ozeti": "Türk kültüründe misafirperverlik, gelenekler ve topluluk bağları temalarını işleyen görsel bir metin.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Misafirperverlik",
+            "Gelenekler",
+            "Kültürel Miras",
+            "Topluluk",
+            "Kabah",
+            "Kahve Kültürü",
+            "Birlik ve Beraberlik"
+        ]
+    },
+    {
+        "resim_adi": "245.jpg",
+        "icerik_ozeti": "Osmanlı İmparatorluğu döneminden ve sonrasına ait tarihi ve kültürel unsurları, özellikle de Türk bayrağı ve tarihi figürlerle dolu bir görseldir.",
+        "etiketler": [
+            "Türk Tarihi",
+            "Türk Kültürü",
+            "Osmanlı İmparatorluğu",
+            "Türk Bayrağı",
+            "Tarihsel Figürler",
+            "Savaş ve Zafer",
+            "Kültürel Miras",
+            "Türk Milleti",
+            "Devlet ve Hükümdarlık",
+            "Gelenekler",
+            "Sembolizm",
+            "Tarihi Sanat"
+        ]
+    },
+    {
+        "resim_adi": "246.jpg",
+        "icerik_ozeti": "Resim, Türk kültürüne ait çeşitli sözleri, atasözlerini ve deyimleri içeren bir metin koleksiyonudur. Metinler genellikle evlilik, aile ilişkileri, sosyal yaşam, kader, beklentiler ve genel yaşam felsefesi gibi temaları işlemektedir.",
+        "etiketler": [
+            "Türk Kültürü",
+            "Atasözleri",
+            "Deyimler",
+            "Edebiyat",
+            "Sosyal Kültür",
+            "Aile İlişkileri",
+            "Evlilik",
+            "Kader",
+            "Felsefe",
+            "Gelenekler"
+        ]
+    }
+];
+        // ==========================================
+
+        let currentData = [...jsonData];
+        let currentOrder = 'sequential';
+
+        window.onload = () => {
+            sortSequential();
+            renderGallery(currentData);
+        };
+
+        // Arama Fonksiyonu
+        const searchInput = document.getElementById('searchInput');
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase().trim();
+            
+            if (!query) {
+                applyOrder();
+                return;
+            }
+
+            const filtered = jsonData.filter(item => 
+                item.icerik_ozeti.toLowerCase().includes(query) ||
+                item.etiketler.some(tag => tag.toLowerCase().includes(query)) ||
+                item.resim_adi.toLowerCase().includes(query)
+            );
+            
+            renderGallery(filtered);
+        });
+
+        function setOrder(order) {
+            currentOrder = order;
+            document.getElementById('btnSequential').classList.toggle('active', order === 'sequential');
+            document.getElementById('btnRandom').classList.toggle('active', order === 'random');
+            
+            if (searchInput.value.trim()) {
+                searchInput.dispatchEvent(new Event('input'));
+            } else {
+                applyOrder();
+            }
+        }
+
+        function applyOrder() {
+            if (currentOrder === 'sequential') {
+                sortSequential();
+            } else {
+                sortRandom();
+            }
+            renderGallery(currentData);
+        }
+
+        function sortSequential() {
+            currentData.sort((a, b) => {
+                const numA = parseInt(a.resim_adi.replace(/\D/g, ''), 10);
+                const numB = parseInt(b.resim_adi.replace(/\D/g, ''), 10);
+                return numA - numB;
+            });
+        }
+
+        function sortRandom() {
+            for (let i = currentData.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [currentData[i], currentData[j]] = [currentData[j], currentData[i]];
+            }
+        }
+
+        // Galeriyi Çizdir
+        function renderGallery(data) {
+            const gallery = document.getElementById('gallery');
+            gallery.innerHTML = '';
+
+            if (data.length === 0) {
+                gallery.innerHTML = `
+                    <div class="no-results">
+                        <h3>🔍 Aradığınız şeyi bulamadık</h3>
+                        <p>Farklı bir kelime veya etiket ile tekrar deneyin.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            data.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.style.animationDelay = `${index * 0.05}s`;
+                
+                const imgPath = `gorseller/${item.resim_adi}`;
+                const tagsHtml = item.etiketler.slice(0, 3).map(tag => `<span class="tag">${tag}</span>`).join('');
+                const extraTags = item.etiketler.length > 3 ? `<span class="tag">+${item.etiketler.length - 3}</span>` : '';
+
+                card.innerHTML = `
+                    <div class="card-img-wrapper" onclick="openModal(${JSON.stringify(item).replace(/"/g, '&quot;')})">
+                        <img src="${imgPath}" alt="${item.resim_adi}" loading="lazy" onerror="this.src='https://via.placeholder.com/400x600?text=Görsel+Yüklenemedi'">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-title">
+                            ${item.resim_adi.replace('.jpg', '')}
+                            <span>${item.etiketler[0]}</span>
+                        </div>
+                        <p class="card-desc">${item.icerik_ozeti}</p>
+                        <div class="card-tags">
+                            ${tagsHtml}
+                            ${extraTags}
+                        </div>
+                        <a href="${imgPath}" download="${item.resim_adi}" class="download-btn" onclick="event.stopPropagation();">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            İndir
+                        </a>
+                    </div>
+                `;
+
+                gallery.appendChild(card);
+            });
+        }
+
+        // Modal İşlemleri
+        function openModal(item) {
+            const modal = document.getElementById('modal');
+            const imgPath = `gorseller/${item.resim_adi}`;
+            document.getElementById('modalImg').src = imgPath;
+            document.getElementById('modalTitle').textContent = `Görsel: ${item.resim_adi}`;
+            document.getElementById('modalDesc').textContent = item.icerik_ozeti;
+            
+            const tagsContainer = document.getElementById('modalTags');
+            tagsContainer.innerHTML = item.etiketler.map(tag => `<span class="modal-tag">${tag}</span>`).join('');
+
+            // Modal indirme butonunu ayarla
+            const modalDownloadBtn = document.getElementById('modalDownload');
+            modalDownloadBtn.href = imgPath;
+            modalDownloadBtn.download = item.resim_adi;
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('modal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        document.getElementById('modal').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) closeModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+    </script>
+</body>
+</html>
